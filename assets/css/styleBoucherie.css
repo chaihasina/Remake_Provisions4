@@ -1,0 +1,65 @@
+*{
+}
+
+header {
+}
+
+nav.entete{
+    width: 100%;
+    display: flex;
+    gap: 150px;
+    /* margin: 20px; */
+    padding: 40px;
+    font-family: "Syne";
+    background-color: var(--couleurPrincipal);
+}
+
+nav #entete-liens {
+    display: flex;
+    flex-direction: row;
+    text-decoration: none;
+    color: var(--couleurSecondaire)
+}
+
+nav.barre-recherche {
+    border-radius: 35px;
+}
+/* *******************************************************************
+********************************* MAIN *******************************
+******************************************************************* */
+
+/* ****************************** HERO PAGE ************************ */
+main.hero-page {
+height: 100vh;
+}
+
+/* ****************************** IDENTITÉ ************************* */
+section.identite {
+    background-color: var(--couleurPrincipal);
+    color: var(--couleurSecondaire);
+    font-family: "Urbanist";
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.identite-section {
+    display: flex;
+    gap: 50px;
+}
+
+.identite-boite {
+    align-self: center;
+}
+
+/* ****************************** PRODUITS EN VEDETTE ************** */
+
+/* ****************************** PLATS POUR EMPORTER ************** */
+
+/* ****************************** SERVICE DE TRAITEUR ************** */
+
+/* ****************************** LIVRAISON ET ADRESSE ************* */
+
+/* *******************************************************************
+********************************* FOOTER *****************************
+******************************************************************* */
