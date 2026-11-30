@@ -1,0 +1,38 @@
+:root {
+    /* ***************************  COULEURS *************** */
+    --couleurPrincipal: #D64B34;
+    --couleurSecondaire: #FDF8F1;
+    --couleurTexteNoir: #000000;
+
+    /* ************** TAILLE DES TEXTES ******************* */
+    /* GRANDES ÉCRANS */
+    --texteDesktopTitre: 60px; /* à ajuster */
+    --texteDesktopTitreSecondaire: 36px; /* à ajuster */
+    --texteDesktopParagraphe: 18px; /* à modifier */
+    /* TABLETTE */
+    --texteTabletteTitre: 36px; /* à ajuster */
+    --texteTabletteTitreSecondaire: 26px; /* à ajuster */
+    --texteTabletteParagraphe: 16px; /* à modifier */
+    /* MOBILES */
+    --texteMobileTitre: 28px; /* à ajuster */
+    --texteMobileTitreSecondaire: 22px; /* à ajuster */
+    --texteDesktopParagraphe: 16px; /* à modifier */
+}
+
+/* FONT FAMILY */
+/* Paragraphe:
+ 
+.urbanist-<uniquifier> {
+  font-family: "Urbanist", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+ */
+
+/* Titre/sous-titre:
+  font-family: "Syne", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+} */
