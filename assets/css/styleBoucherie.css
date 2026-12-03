@@ -1,29 +1,80 @@
-*{
-}
-
+/* *******************************************************************
+*********************************HEADER *******************************
+******************************************************************* */
 header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-nav.entete{
+nav.entete {
     width: 100%;
+    box-sizing: border-box;
     display: flex;
-    gap: 150px;
-    /* margin: 20px; */
-    padding: 40px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 24px clamp(20px, 5vw, 70px);
     font-family: "Syne";
     background-color: var(--couleurPrincipal);
+    transition: padding 0.3s ease, background-color 0.3s ease;
 }
 
-nav #entete-liens {
-    display: flex;
-    flex-direction: row;
+header.sticky nav.entete {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background-color: #b83e2b;
+}
+
+nav.entete .logo {
+    color: var(--couleurSecondaire);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
     text-decoration: none;
-    color: var(--couleurSecondaire)
+    white-space: nowrap;
 }
 
-nav.barre-recherche {
-    border-radius: 35px;
+nav.entete .entete-liens {
+    color: var(--couleurSecondaire);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
 }
+
+nav.entete .entete-liens:hover {
+    opacity: 0.75;
+}
+
+nav.entete search {
+    display: block;
+}
+
+nav.entete .barre-recherche input {
+    width: 150px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 20px;
+}
+
+nav.entete .icone-entete {
+    min-width: 20px;
+    min-height: 20px;
+}
+
+@media (max-width: 600px) {
+    nav.entete {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px 18px;
+    }
+}
+/* *******************************************************************
+********************************* HEADER *******************************
+******************************************************************* */
+
+
+
+
 /* *******************************************************************
 ********************************* MAIN *******************************
 ******************************************************************* */
@@ -63,3 +114,8 @@ section.identite {
 /* *******************************************************************
 ********************************* FOOTER *****************************
 ******************************************************************* */
+
+/*********************************** PAGE ACCEUIL **********************************************************/
+#page_acceuil {
+    background-color:  grey;
+}
