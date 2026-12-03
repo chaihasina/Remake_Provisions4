@@ -118,4 +118,50 @@ section.identite {
 /*********************************** PAGE ACCEUIL **********************************************************/
 #page_acceuil {
     background-color:  grey;
+    h1{
+        font-family: "Syne";
+        color: var(--couleurPrincipal);
+        background-color: var(--couleurSecondaire);
+        /*will do gradient*/
+    }
+}
+.selection{
+    display: grid;
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: repeat(2, 50vw);
+    width: 100%;
+    height: 100vh;
+    z-index: 1;
+
+}
+/*images placeholder*/
+.steakhouse{
+    background-image: url(../images/Steak\ -\ moitié.png);
+    background-repeat: no-repeat;
+    width: 50vw;
+    &:hover{
+        background-color: rgb(255, 255, 255);
+    }
+    background-size: cover;
+}
+.boucherie{
+   background-image: url(../images/Boucherie\ moité.png);
+    width: 50vw;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.acceuil{
+    display: grid;
+    grid-template-columns: 1fr;
+}
+.intro{
+    grid-column: 1/-1;
+    grid-row: 1;
+   
+margin-top: -6rem;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    z-index:2
 }
