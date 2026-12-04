@@ -104,6 +104,15 @@ section.identite {
 }
 
 /* ****************************** PRODUITS EN VEDETTE ************** */
+.plats-emporter{
+    display: flex;
+    figure{
+        display: flex;
+        flex-direction: row;
+        flex: 1 1 0;
+        width: 500px
+    }
+}
 
 /* ****************************** PLATS POUR EMPORTER ************** */
 
