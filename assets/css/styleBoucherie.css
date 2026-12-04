@@ -78,6 +78,9 @@ nav.entete .icone-entete {
 /* *******************************************************************
 ********************************* MAIN *******************************
 ******************************************************************* */
+* {
+    margin: 0;
+}
 
 /* ****************************** HERO PAGE ************************ */
 main.hero-page {
@@ -104,12 +107,35 @@ section.identite {
 }
 
 /* ****************************** PRODUITS EN VEDETTE ************** */
+section.produits-vedette {
+    background-color: var(--couleurSecondaire);
+}
 
 /* ****************************** PLATS POUR EMPORTER ************** */
+section.plats-emporter {
+    background-color: var(--couleurSecondaire);
+}
+
+section.plats-emporter-carres {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
 
 /* ****************************** SERVICE DE TRAITEUR ************** */
+section.service-traiteur {
+    background-color: var(--couleurPrincipal);
+}
+
+.service-traiteur figure {
+    display: flex;
+    flex-direction: row;
+}
 
 /* ****************************** LIVRAISON ET ADRESSE ************* */
+section.livraison-adresse {
+    background-color: var(--couleurSecondaire);
+}
 
 /* *******************************************************************
 ********************************* FOOTER *****************************
@@ -151,6 +177,8 @@ section.identite {
     background-repeat: no-repeat;
     background-size: cover;
 }
+
+/* Les liens pour boucherie.html et steakhouse.html doivent être ajustés avec z-index:3 */
 .acceuil{
     display: grid;
     grid-template-columns: 1fr;
