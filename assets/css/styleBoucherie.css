@@ -107,9 +107,6 @@ section.identite {
 }
 
 /* ****************************** PRODUITS EN VEDETTE ************** */
-section.produits-vedette {
-    background-color: var(--couleurSecondaire);
-}
 
 /* ****************************** PLATS POUR EMPORTER ************** */
 section.plats-emporter {
