@@ -8,5 +8,3 @@ if (siteHeader) {
     window.addEventListener("scroll", updateStickyHeader, { passive: true });
     updateStickyHeader();
 }
-
-// CAROUSEL
