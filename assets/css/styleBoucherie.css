@@ -107,6 +107,61 @@ section.identite {
 }
 
 /* ****************************** PRODUITS EN VEDETTE ************** */
+section.produits-vedette {
+    background-color: var(--couleurSecondaire);
+}
+
+.liste-cartes .carte-item {
+    list-style: none;
+}
+
+.liste-cartes .carte-item .carte-lien {
+    width: 400px;
+    display: block;
+    background-color: var(--couleurPrincipal);
+    padding: 15px;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 10px 10px rgb(0, 0, 0, 0.05);
+    transform: translate(0, 0);
+    transition: 0.3s ease-in-out;
+}
+
+.liste-cartes .carte-item .carte-lien:hover {
+    transform: translate(0, -40px);
+    transition: 0.3s ease-in-out;
+}
+
+.liste-cartes .carte-lien .carte-image {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 10px;
+
+}
+
+.liste-cartes .carte-lien .carte-etiquette {
+    color: var(--couleurSecondaire);
+    padding: 8px 16px;
+    margin: 16px 0 18px;
+}
+
+.liste-cartes .carte-lien .carte-titre {
+    color: var(--couleurSecondaire);
+}
+
+.liste-cartes .carte-lien .carte-bouton {
+    height: 35px;
+    width: 35px;
+    margin: 30px 0 5px;
+    color: var(--couleurSecondaire);
+    transform: scale(1);
+    transition: 0.4s ease;
+}
+
+.liste-cartes .carte-lien .carte-bouton:hover {
+    
+}
 
 /* ****************************** PLATS POUR EMPORTER ************** */
 section.plats-emporter {
@@ -137,6 +192,10 @@ section.livraison-adresse {
 /* *******************************************************************
 ********************************* FOOTER *****************************
 ******************************************************************* */
+footer.section-p2p {
+    background-color: var(--couleurPrincipal);
+}
+
 
 /*********************************** PAGE ACCEUIL **********************************************************/
 #page_acceuil {
