@@ -112,7 +112,17 @@ section.identite {
     align-self: center;
 }
 
+/* ****************************************************************** */
 /* ****************************** PRODUITS EN VEDETTE ************** */
+/* ******************************************************************* */
+.produits-vedette h2 {
+    font-family: Syne;
+    font-size: var(--texteDesktopTitre);
+    background-color: var(--couleurPrincipal);
+    color: var(--couleurSecondaire);
+    align-self: center;
+}
+
 section.produits-vedette {
     background-color: var(--couleurSecondaire);
 }
@@ -120,7 +130,9 @@ section.produits-vedette {
 .carousel {
     width: 100%;
     overflow-x: auto;
-    margin: 48px auto;
+    margin: 50px 30px;
+    /* TODO: A regler le carousel, le rendre plus au centre type shit */
+    padding: 48px 0 24px;
     display: flex;
     gap: 16px;
     scroll-behavior: smooth;
@@ -133,21 +145,26 @@ section.produits-vedette {
 }
 
 .carousel::scroll-button(right), .carousel::scroll-button(left) {
-    content: 'right';
+    content: '→';
     border: none;
-    background-color: var(--couleurPrincipal);
-    color: var(--couleurSecondaire);
+    background-color: var(--couleurSecondaire);
+    color: var(--couleurPrincipal);
     cursor: pointer;
     position: fixed;
     position-anchor: --carousel;
     position-area: right center;
     translate: -50%;
+
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
 }
 
 .carousel::scroll-button(left) {
-    content: 'left';
+    content: '←';
     position-area: left center;
     translate: 50%;
+
 }
 
 .carousel::scroll-button(right):disabled, .carousel::scroll-button(left):disabled {
@@ -156,44 +173,114 @@ section.produits-vedette {
 }
 
 .carousel-carte {
-    scroll-snap-align: start;
+    font-family: Syne;
+    color: var(--couleurSecondaire);
+    scroll-snap-align: left;
     flex: 0 0 20em;
-    /* aspect-ratio: 16 / 9; */
-    height: 350px;
+    gap: 16px;
+    aspect-ratio: 4 / 3;
+    /* min-height: 450px; */
     background-color: var(--couleurPrincipal);
     padding: 16px;
     border-radius: 8px;
     text-align: left;
+
+    display: flex;
+    flex-direction: column;
+
     align-content: center;
     transform: translate(0, 0);
     transition: 0.3s ease-in-out;
 }
 
 .carousel-carte:hover {
-    transform: translate(0, -100);
+    transform: translateY(-16px);
     transition: 0.3s ease-in-out;
 }
 
 .carousel-carte .carte-img{
     width: 100%;
-    height: 100%;
+    height: 200px;
     object-fit: cover;
+    border-radius: 4px;
 }
 
+/* STYLE DES CARTES */
+.carousel-carte .carte-img {
+    
+}
+
+/* .carousel-carte .carte-icon {
+    background-color: var(--couleurSecondaire);
+
+} */
+.carousel-carte .material-symbols-outlined {
+    transform: scale(1);
+    transition: 0.3s ease-in-out;
+    align-self: flex-start;
+    background-color: var(--couleurSecondaire);
+    color: var(--couleurPrincipal);
+    padding: 4px 4px;
+    border-radius: 10px;
+}
+
+.carousel-carte .material-symbols-outlined:hover {
+    transform: scale(1.5);
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+    color: var(--couleurSecondaire);
+    background-color: var(--couleurPrincipal);
+}
+
+.carousel-carte .carte-prix {
+    align-self: flex-end;
+    font-size: 36px;
+}
+
+.carousel-carte .carte-categorie {
+    background-color: var(--couleurSecondaire);
+    color: var(--couleurPrincipal);
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+
+
+/* ***************************************************************** */
 /* ****************************** PLATS POUR EMPORTER ************** */
+/* ***************************************************************** */
 section.plats-emporter {
     background-color: var(--couleurSecondaire);
 }
 
-section.plats-emporter-carres {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
+.plats-emporter h2 {
+    font-family: Syne;
+    font-size: var(--texteDesktopTitre);
+    color: var(--couleurPrincipal);
+    align-self: center;
+}
+
+.plats-emporter .plats-emporter-grille {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+    justify-items: center;    
+}
+
+.plats-emporter .plats-emporter-grille img {
+    aspect-ratio: 2/2;
 }
 
 /* ****************************** SERVICE DE TRAITEUR ************** */
 section.service-traiteur {
     background-color: var(--couleurPrincipal);
+}
+
+.service-traiteur-img {
+    width: 100%;
+    aspect-ratio: 2/4;
+    object-fit: cover;
 }
 
 .service-traiteur figure {
