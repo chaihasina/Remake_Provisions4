@@ -83,7 +83,7 @@ nav.entete .icone-entete {
     margin: 0;
 }
 
-/* ****************************** HERO PAGE ************************ */
+/* ****************************** HERO PAGE Boucherie ************************ */
 main.hero-page {
     width: 100%;
 }
@@ -92,6 +92,15 @@ main.hero-page {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+/* ****************************** HERO PAGE Steakhouse ************************ */
+.hero-page-steakhouse {
+    width: 100%;
+    .hero-page-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 }
 
 /* ****************************** IDENTITÉ ************************* */
@@ -343,9 +352,7 @@ footer.section-p2p {
         }
 
     }
-}
-
-.selection {
+    .selection {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     min-height: 100vh;
@@ -404,6 +411,9 @@ footer.section-p2p {
     grid-column: 1;
     grid-row: 1;
 }
+}
+
+
 
 /* ******************************************************************** */
 /* ***************** MÉDIA QUERYS ************************************* */
