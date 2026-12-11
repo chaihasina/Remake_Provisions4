@@ -68,6 +68,7 @@ nav.entete .icone-entete {
         gap: 14px 18px;
     }
 }
+
 /* *******************************************************************
 ********************************* HEADER *******************************
 ******************************************************************* */
@@ -144,7 +145,8 @@ section.produits-vedette {
     display: none;
 }
 
-.carousel::scroll-button(right), .carousel::scroll-button(left) {
+.carousel::scroll-button(right),
+.carousel::scroll-button(left) {
     content: '→';
     border: none;
     background-color: var(--couleurSecondaire);
@@ -167,7 +169,8 @@ section.produits-vedette {
 
 }
 
-.carousel::scroll-button(right):disabled, .carousel::scroll-button(left):disabled {
+.carousel::scroll-button(right):disabled,
+.carousel::scroll-button(left):disabled {
     opacity: 0.5;
     cursor: auto;
 }
@@ -198,7 +201,7 @@ section.produits-vedette {
     transition: 0.3s ease-in-out;
 }
 
-.carousel-carte .carte-img{
+.carousel-carte .carte-img {
     width: 100%;
     height: 200px;
     object-fit: cover;
@@ -206,9 +209,7 @@ section.produits-vedette {
 }
 
 /* STYLE DES CARTES */
-.carousel-carte .carte-img {
-    
-}
+.carousel-carte .carte-img {}
 
 /* .carousel-carte .carte-icon {
     background-color: var(--couleurSecondaire);
@@ -265,7 +266,7 @@ section.plats-emporter {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: repeat(1, 1fr);
-    justify-items: center;    
+    justify-items: center;
 }
 
 .plats-emporter .plats-emporter-grille img {
@@ -304,59 +305,90 @@ footer.section-p2p {
 
 /*********************************** PAGE ACCEUIL **********************************************************/
 #page_acceuil {
-    background-color:  grey;
-    h1{
+    background-color: grey;
+
+    h1 {
         font-family: "Syne";
         color: var(--couleurPrincipal);
         background-color: var(--couleurSecondaire);
         /*will do gradient*/
     }
+
+    a {
+        font-size: 24px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        place-self: end center;
+        margin-bottom: 6rem;
+        z-index: 3;
+        color: var(--couleurSecondaire);
+        font-family: Syne;
+        font-weight: 700;
+        text-decoration: none;
+        background-color: var(--couleurPrincipal);
+        padding: 20px;
+        transition:
+            transform 0.4s ease-in-out,
+            color 0.4s ease-in-out,
+            background-color 0.4s ease-in-out,
+            font-weight 0.4s ease-in-out,
+            animation 0.4s ease-in-out;
+
+        &:hover {
+            font-weight: 900;
+            color: var(--couleurPrincipal);
+            background-color: var(--couleurSecondaire);
+            transform: scale(1.1);
+        }
+
+    }
 }
-.selection{
+
+.selection {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     min-height: 100vh;
     z-index: 1;
-    a {
-    z-index: 3;
-    place-self: center;
-    color: white;
-    text-decoration: none;
 }
-}
+
 /*images placeholder*/
-.steakhouse, .boucherie{
+.steakhouse,
+.boucherie {
     display: grid;
     min-height: 100vh;
     min-width: 0;
     background-position: center;
     background-size: cover;
     place-items: center;
-    transition: 0.3s all ease-in-out;
-    &:hover{
-        background-color: rgb(255, 255, 255);
-        filter: brightness(1.5);
+
+    /*transition: 0.3s all ease-in-out;*/
+    &:hover {
+        /*  background-color: rgb(255, 255, 255);*/
+        /* filter: brightness(1.5);*/
     }
 }
-.steakhouse{
+
+.steakhouse {
     background-image: url(../images/Steak\ -\ moitié.png);
     background-repeat: no-repeat;
     background-size: cover;
 }
-.boucherie{
-   background-image: url(../images/Boucherie\ moité.png);
+
+.boucherie {
+    background-image: url(../images/Boucherie\ moité.png);
     background-repeat: no-repeat;
     background-size: cover;
 }
 
 /* Les liens pour boucherie.html et steakhouse.html doivent être ajustés avec z-index:3 */
-.acceuil{
+.acceuil {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     min-height: 100vh;
 }
 
-.intro{
+.intro {
     place-self: center;
     width: fit-content;
     height: fit-content;
@@ -366,9 +398,10 @@ footer.section-p2p {
     align-content: center;
     z-index: 2;
 }
+
 .selection,
 .intro {
-     grid-column: 1;
+    grid-column: 1;
     grid-row: 1;
 }
 
