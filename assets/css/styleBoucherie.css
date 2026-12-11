@@ -262,6 +262,14 @@ section.produits-vedette {
 /* ***************************************************************** */
 section.plats-emporter {
     background-color: var(--couleurSecondaire);
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+section.plats-emporter h2 {
+    text-align: center;
 }
 
 .plats-emporter h2 {
@@ -304,27 +312,70 @@ section.plats-emporter {
 
 .plats-emporter-carres:hover .plats-emporter-texte{
     opacity: 1;
-    background-color: rgba(0, 0, 0, 0.363);
+    background-color: rgba(0, 0, 0, 0.432);
     color: var(--couleurSecondaire);
+    cursor: pointer;
 }
 
 
-
+/* ***************************************************************** */
 /* ****************************** SERVICE DE TRAITEUR ************** */
+/* ***************************************************************** */
 section.service-traiteur {
     background-color: var(--couleurPrincipal);
-}
-
-.service-traiteur-img {
-    width: 100%;
-    aspect-ratio: 2/4;
-    object-fit: cover;
+    padding: 100px
 }
 
 .service-traiteur figure {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
+    gap: 100px;
 }
+
+.service-traiteur-img {
+    display: grid;
+    width: 400px;
+}
+
+.service-traiteur-img img {
+    grid-area: 1/1;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.service-traiteur-img img:nth-child(1) {
+    opacity: rgba(0, 0, 0, 0.336);
+} 
+
+.service-traiteur-img img:nth-child(2) {
+    transform: translate(5%, 5%);
+}
+
+.service-traiteur .service-traiteur-info {
+    max-width: 900px;
+    color: var(--couleurSecondaire);
+    font-family: Urbanist;
+    justify-content: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    gap: 50px;
+}
+
+.service-traiteur-info h3 {
+    font-size: var(--texteDesktopTitre);
+}
+
+.service-traiteur-info p{
+    font-size: var(--texteDesktopTitreSecondaire);
+}
+
+/* .service-traiteur-info a {
+
+} */
 
 /* ****************************** LIVRAISON ET ADRESSE ************* */
 section.livraison-adresse {

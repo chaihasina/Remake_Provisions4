@@ -19,6 +19,25 @@
     --texteDesktopParagraphe: 16px; /* à modifier */
 }
 
+.bouton {
+  display: inline-block;
+  background-color: var(--couleurSecondaire);
+  color: var(--couleurPrincipal);
+  font-family: Syne;
+  font-size: var(--texteDesktopTitre);
+  border-radius: 5px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: 0.3s ease;
+  text-decoration: none;
+  padding: 5px 60px;
+  width: fit-content;
+}
+
+.bouton:hover {
+  transform: scale(1.1);
+  transition: 0.3s ease;
+}
+
 /* FONT FAMILY */
 /* Paragraphe:
  
