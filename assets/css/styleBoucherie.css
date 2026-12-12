@@ -128,9 +128,9 @@ section.identite {
 .produits-vedette h2 {
     font-family: Syne;
     font-size: var(--texteDesktopTitre);
-    background-color: var(--couleurPrincipal);
-    color: var(--couleurSecondaire);
-    align-self: center;
+    color: var(--couleurPrincipal);
+    text-align: center;
+    padding: 25px;
 }
 
 section.produits-vedette {
@@ -377,12 +377,64 @@ section.service-traiteur {
 
 } */
 
+/* ***************************************************************** */
 /* ****************************** LIVRAISON ET ADRESSE ************* */
+/* ***************************************************************** */
+
 section.livraison-adresse {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
     background-color: var(--couleurSecondaire);
+    gap: 300px;
+    color: var(--couleurPrincipal);
+
 }
 
+.livraison-adresse h2 {
+    font-size: var(--texteDesktopTitreSecondaire);
+    font-family: Syne;
+}
+
+.livraison-adresse dl {
+    font-size: var(--texteDesktopTitreSecondaire);
+    font-family: Syne;
+    color: var(--couleurTexteNoir);
+}
+
+.livraison-adresse .horaire {
+    display: grid;
+    
+}
+
+.livraison-adresse .horaire div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.livraison-adresse .horaire-liste {
+    column-gap: 20px;
+}
+
+.livraison-adresse .adresse {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.livraison-adresse .adresse h3 {
+    font-size: var(--texteDesktopTitreSecondaire);
+}
+
+.livraison-adresse .adresse span {
+    font-size: var(--texteDesktopParagraphe);
+}
+
+.livraison-adresse .adresse h3, span {
+    font-family: Syne;
+}
 /* *******************************************************************
 ********************************* FOOTER *****************************
 ******************************************************************* */
