@@ -113,6 +113,8 @@ main.hero-page {
       var(--couleurSecondaire) 100%
     ),
     url(../images/image\ 1.png);
+    background-repeat: no-repeat;
+    background-size: cover;
   h1,
   h5,
   a {
