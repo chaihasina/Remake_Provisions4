@@ -8,3 +8,12 @@ if (siteHeader) {
     window.addEventListener("scroll", updateStickyHeader, { passive: true });
     updateStickyHeader();
 }
+
+const main = document.querySelector('main');
+const links = [...document.querySelector('a')];
+const transitionDiv = document.querySelector('.transition_div');
+
+links.forEach(link => {
+    el.preventDefault();
+    const url = e
+})
