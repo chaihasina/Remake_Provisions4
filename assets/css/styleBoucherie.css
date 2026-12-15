@@ -2,7 +2,7 @@
 *********************************HEADER *******************************
 ******************************************************************* */
 header {
-  position: sticky; 
+  position: sticky;
   top: 0;
   z-index: 1000;
 }
@@ -63,6 +63,11 @@ nav.entete .icone-entete {
   min-height: 20px;
 }
 
+.menu-burger,
+.menu-burger-mobile {
+  display: none;
+}
+
 @media (max-width: 600px) {
   nav.entete {
     justify-content: center;
@@ -84,7 +89,7 @@ nav.entete .icone-entete {
 }
 
 /* ****************************** HERO PAGE Boucherie ************************ */
-main.hero-page {
+section.hero-page {
   position: relative;
   width: 100%;
   background-color: #000000;
@@ -92,6 +97,7 @@ main.hero-page {
 }
 
 .hero-page .hero-page-img {
+  display: block;
   width: 100%;
   height: 100vh;
   object-fit: cover;
@@ -197,6 +203,7 @@ section.identite {
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding-bottom: 20px;
 }
 
 .identite-section {
@@ -906,22 +913,60 @@ footer.section-p2p {
 /* ******************************************************************** */
 /* ***************** MÉDIA QUERYS ************************************* */
 /* ******************************************************************** */
-@media (max-width: 500px) {
+/* @media (max-width: 500px) {
   .carousel-carte {
     flex: 0 0 100%;
   }
-}
+} */
 
 /* ********** */
 /* TABLETTES */
 /* ********** */
-@media (max-width: 992px){
+@media (max-width: 992px) {
+
+  /* MENU BURGER */
+  .menu-burger-mobile {
+    display: block;
+    background-color: var(--couleurPrincipal);
+    color: var(--couleurSecondaire);
+    font-family: Syne;
+    font-size: var(--texteDesktopTitreSecondaire);
+    height: 100vh;
+    width: 100%;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;    
+    padding-top: 100px;
+    transform: translateX(100%);
+    transition: 0.3s ease;
+  }
+
+  .menu-burger-mobile.active {
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  .menu-burger-mobile ul {
+    display: flex;
+    
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .menu-burger-mobile img {
+    width: 75px;
+  }
+
   /* Entête*/
   nav.entete {
     flex-wrap: wrap;
     justify-content: center;
     gap: clamp(10px, 2vw, 24px);
   }
+
   /* Hero Page Boucherie */
   .hero-page .hero-page-img {
     height: 75vh;
@@ -940,7 +985,7 @@ footer.section-p2p {
   /* Produits en vedette */
   .carousel {
     max-width: 100%;
-    margin: 0 auto 40px;
+    margin: 0 auto;
     padding: 32px 20px 20px;
     scroll-padding-inline: 20px;
   }
@@ -955,14 +1000,14 @@ footer.section-p2p {
     gap: clamp(8px, 2vw, 16px);
   }
 
-    .plats-emporter .plats-emporter-grille img {
-      width: 100%;
-      object-fit: cover;
-    }
+  .plats-emporter .plats-emporter-grille img {
+    width: 100%;
+    object-fit: cover;
+  }
 
   /* Service Traiteur */
   section.service-traiteur {
-    padding: clamp(32px, 7vw, 70px) clamp(20px, 6vw, 60px)  
+    padding: clamp(32px, 7vw, 70px) clamp(20px, 6vw, 60px)
   }
 
   .service-traiteur figure {
@@ -1004,27 +1049,76 @@ footer.section-p2p {
     flex-direction: column;
   }
 
-  .section-p2p .p2p-infolettre{
+  .section-p2p .p2p-infolettre {
     width: 100%;
     padding: 0 20px;
+    box-sizing: border-box;
   }
 
-  .section-p2p form {
+  footer.section-p2p .p2p-infolettre form {
     width: 100%;
     max-width: 400px;
     height: auto;
     margin: 24px 0;
+    box-sizing: border-box;
   }
 
-  .section-p2p input {
+  footer.section-p2p .p2p-infolettre form input {
     width: 100%;
+    box-sizing: border-box;
   }
 }
 
 
 /* MOBILE */
-@media (max-width: 576px){
+@media (max-width: 576px) {
+
   /* Entete - menu burger a faire !! */
+  .entete .entete-liens {
+    display: none;
+  }
+
+  .menu-burger {
+    display: block;
+    height: 50px;
+    width: 50px;
+    margin-left: auto;
+    position: relative;
+  }
+
+  .menu-burger span {
+    height: 5px;
+    width: 100%;
+    background-color: var(--couleurSecondaire);
+    border-radius: 25px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: 0.3s ease;
+  }
+
+  .menu-burger span:nth-child(1) {
+    top: 25%;
+  }
+
+  .menu-burger span:nth-child(3) {
+    top: 75%;
+  }
+
+  .menu-burger.active span:nth-child(1) {
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .menu-burger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-burger.active span:nth-child(3) {
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
 
   /* Produits en vedette */
   .carousel-carte {
@@ -1034,7 +1128,8 @@ footer.section-p2p {
     max-width: 320px;
   }
 
-  .carousel::scroll-button(left), .carousel::scroll-button(right) {
+  .carousel::scroll-button(left),
+  .carousel::scroll-button(right) {
     display: none;
   }
 
@@ -1043,7 +1138,8 @@ footer.section-p2p {
     padding: 16px;
   }
 
-  footer.section-p2p .p2p-infolettre label, button {
+  footer.section-p2p .p2p-infolettre label,
+  button {
     margin: 8px 0;
   }
 
@@ -1055,13 +1151,15 @@ footer.section-p2p {
     opacity: 0;
     translate: 0 60px;
   }
+
   to {
     opacity: 1;
     translate: 0 0;
   }
 }
 
-.service-traiteur-img, .service-traiteur-info {
+.service-traiteur-img,
+.service-traiteur-info {
   animation: traiteurMonte linear;
   animation-timeline: view();
   animation-range: entry 0% entry 60%;
@@ -1074,13 +1172,15 @@ footer.section-p2p {
     opacity: 0;
     translate: 100px 0;
   }
+
   to {
     opacity: 1;
     translate: 0 0;
   }
 }
 
-.plats-emporter h2, .plats-emporter-grille {
+.plats-emporter h2,
+.plats-emporter-grille {
   animation: glissementVersLaGauche linear;
   animation-timeline: view();
   animation-range: entry 0% entry 45%;
@@ -1090,8 +1190,10 @@ footer.section-p2p {
 
 
 
+
+
 /*TRANSITION*/
-.transition{
+.transition {
   position: fixed;
   top: 0;
   left: -100%;
@@ -1102,9 +1204,11 @@ footer.section-p2p {
   transition: 1s;
   will-change: transform;
 }
-.transition_div.animate_in{
- transform: translateX(100%);
+
+.transition_div.animate_in {
+  transform: translateX(100%);
 }
-.transition_div.animate_out{
+
+.transition_div.animate_out {
   transform: translateX(200%);
 }

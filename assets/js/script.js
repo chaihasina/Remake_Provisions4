@@ -46,3 +46,12 @@ const startTransition = async (url) => {
     }, {once:true});
 }
 */
+
+// MENU BURGER
+const menuBurger = document.querySelector('.menu-burger');
+const menuBurgerMobile = document.querySelector('.menu-burger-mobile');
+
+menuBurger.addEventListener('click', () => {
+    menuBurger.classList.toggle('active');
+    menuBurgerMobile.classList.toggle('active');
+})
