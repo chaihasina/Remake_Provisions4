@@ -208,11 +208,12 @@ section.identite {
 
 .identite-section {
   display: flex;
+  justify-content: center;
   gap: 50px;
 }
 
-.identite-boite {
-  align-self: center;
+.identite-section .identite-boite {
+  text-align: center;
 }
 
 /* ****************************************************************** */
@@ -1146,7 +1147,7 @@ footer.section-p2p {
 }
 
 /* ANIMATION par keyframes */
-@keyframes traiteurMonte {
+@keyframes texteMonte {
   from {
     opacity: 0;
     translate: 0 60px;
@@ -1158,11 +1159,20 @@ footer.section-p2p {
   }
 }
 
+.identite-titre,
+.identite-section > div,
 .service-traiteur-img,
-.service-traiteur-info {
-  animation: traiteurMonte linear;
+.service-traiteur-info{
+  animation: texteMonte linear both;
   animation-timeline: view();
   animation-range: entry 0% entry 60%;
+}
+
+.identite-section > div:nth-child(2) {
+  animation-range: entry 10% entry 70%;
+}
+.identite-section > div:nth-child(3) {
+  animation-range: entry 20% entry 80%;
 }
 
 /* ======================= */
@@ -1184,8 +1194,10 @@ footer.section-p2p {
   animation: glissementVersLaGauche linear;
   animation-timeline: view();
   animation-range: entry 0% entry 45%;
-
 }
+
+/* ======================== */
+
 
 
 
