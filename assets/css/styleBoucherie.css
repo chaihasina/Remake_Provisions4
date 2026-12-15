@@ -2,7 +2,7 @@
 *********************************HEADER *******************************
 ******************************************************************* */
 header {
-  position: sticky;
+  position: sticky; 
   top: 0;
   z-index: 1000;
 }
@@ -915,25 +915,26 @@ footer.section-p2p {
 /* ********** */
 /* TABLETTES */
 /* ********** */
-@media (min-width: 577px) and (max-width: 992px){
+@media (max-width: 992px){
   /* Entête*/
-  
+  nav.entete {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(10px, 2vw, 24px);
+  }
   /* Hero Page Boucherie */
   .hero-page .hero-page-img {
     height: 75vh;
-  }
-
-  .hero-page .hero-page-contenu {
-    gap: 18px;
-    padding: 24px;
+    min-height: 420px;
   }
 
   /* Identité */
   .identite-section {
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    gap: clamp(20px, 4vw, 30px);
     padding: 20px;
+    text-align: center;
   }
 
   /* Produits en vedette */
@@ -941,31 +942,150 @@ footer.section-p2p {
     max-width: 100%;
     margin: 0 auto 40px;
     padding: 32px 20px 20px;
+    scroll-padding-inline: 20px;
   }
 
   /* Plats pour Emporter */
   .plats-emporter {
-    padding: 40px;
+    padding: clamp(20px, 4vw, 40px);
   }
 
   .plats-emporter .plats-emporter-grille {
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    gap: clamp(8px, 2vw, 16px);
   }
 
-  /* Service Traiteur */
-  
+    .plats-emporter .plats-emporter-grille img {
+      width: 100%;
+      object-fit: cover;
+    }
 
+  /* Service Traiteur */
+  section.service-traiteur {
+    padding: clamp(32px, 7vw, 70px) clamp(20px, 6vw, 60px)  
+  }
+
+  .service-traiteur figure {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(30px, 6vw, 60px);
+  }
+
+  .service-traiteur-img {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .service-traiteur .service-traiteur-info {
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  /* Livraison et adresse */
+  section.livraison-adresse {
+    flex-direction: column;
+    gap: clamp(30px, 6vw, 60px);
+    padding: clamp(32px, 5vw, 50px);
+  }
+
+  .livraison-adresse .adresse {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+
+  .adresse iframe {
+    width: 100%;
+  }
+
+  /* Pied de page */
+  footer.section-p2p {
+    flex-direction: column;
+  }
+
+  .section-p2p .p2p-infolettre{
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  .section-p2p form {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    margin: 24px 0;
+  }
+
+  .section-p2p input {
+    width: 100%;
+  }
 }
 
 
 /* MOBILE */
 @media (max-width: 576px){
+  /* Entete - menu burger a faire !! */
+
+  /* Produits en vedette */
+  .carousel-carte {
+    flex-grow: 0;
+    flex-shrink: 0;
+    width: 80%;
+    max-width: 320px;
+  }
+
+  .carousel::scroll-button(left), .carousel::scroll-button(right) {
+    display: none;
+  }
+
+  /* Pied de Page */
+  footer.section-p2p .p2p-infolettre form {
+    padding: 16px;
+  }
+
+  footer.section-p2p .p2p-infolettre label, button {
+    margin: 8px 0;
+  }
 
 }
 
+/* ANIMATION par keyframes */
+@keyframes traiteurMonte {
+  from {
+    opacity: 0;
+    translate: 0 60px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
 
+.service-traiteur-img, .service-traiteur-info {
+  animation: traiteurMonte linear;
+  animation-timeline: view();
+  animation-range: entry 0% entry 60%;
+}
 
+/* ======================= */
+
+@keyframes glissementVersLaGauche {
+  from {
+    opacity: 0;
+    translate: 100px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.plats-emporter h2, .plats-emporter-grille {
+  animation: glissementVersLaGauche linear;
+  animation-timeline: view();
+  animation-range: entry 0% entry 45%;
+
+}
 
 
 

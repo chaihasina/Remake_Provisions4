@@ -5,18 +5,9 @@
     --couleurTexteNoir: #000000;
 
     /* ************** TAILLE DES TEXTES ******************* */
-    /* GRANDES ÉCRANS */
-    --texteDesktopTitre: 60px; /* à ajuster */
-    --texteDesktopTitreSecondaire: 36px; /* à ajuster */
-    --texteDesktopParagraphe: 18px; /* à modifier */
-    /* TABLETTE */
-    --texteTabletteTitre: 36px; /* à ajuster */
-    --texteTabletteTitreSecondaire: 26px; /* à ajuster */
-    --texteTabletteParagraphe: 16px; /* à modifier */
-    /* MOBILES */
-    --texteMobileTitre: 28px; /* à ajuster */
-    --texteMobileTitreSecondaire: 22px; /* à ajuster */
-    --texteDesktopParagraphe: 16px; /* à modifier */
+    --texteDesktopTitre: clamp(28px, 5vw, 60px); /* à ajuster */
+    --texteDesktopTitreSecondaire: clamp(20px, 3vw, 36px); /* à ajuster */
+    --texteDesktopParagraphe: clamp(16px, 1.3vw, 18px); /* à modifier */
 
     /* ESPACEMENTS */
     --marge-petite: 20px;
@@ -33,7 +24,7 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
   transition: 0.3s ease;
   text-decoration: none;
-  padding: 5px 60px;
+  padding: 5px clamp(24px, 5vw, 60px);
   width: fit-content;
 }
 
