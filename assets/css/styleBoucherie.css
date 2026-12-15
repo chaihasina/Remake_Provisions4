@@ -80,42 +80,48 @@ nav.entete .icone-entete {
 ******************************************************************* */
 * {
   margin: 0;
+  padding: 0;
 }
 
 /* ****************************** HERO PAGE Boucherie ************************ */
 main.hero-page {
-    width: 100%;
+  position: relative;
+  width: 100%;
+  background-color: #000000;
+  overflow: hidden;
 }
 
 .hero-page .hero-page-img {
   width: 100%;
-  height: 100%;
+  height: 100vh;
   object-fit: cover;
+  opacity: 0.5;
 }
 
 .hero-page-contenu {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-    padding: 20px;
-    text-align: center;
-    color: var(--couleurSecondaire);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  padding: 20px;
+  text-align: center;
+  color: var(--couleurSecondaire);
 }
 
 .hero-page-titre {
-    font-family: Syne;
-    font-size: var(--texteDesktopTitre);
+  font-family: Syne;
+  font-size: var(--texteDesktopTitre);
 }
 
 .hero-page-texte {
-    max-width: 800px;
-    font-family: Syne;
-    font-size: var(--texteDesktopTitreSecondaire);
+  max-width: 800px;
+  font-family: Syne;
+  font-size: var(--texteDesktopTitreSecondaire);
 }
+
 /* ****************************** HERO PAGE Steakhouse ************************ */
 .hero-page-steakhouse {
   margin: 0;
@@ -128,17 +134,16 @@ main.hero-page {
   box-sizing: border-box;
   height: 100vh;
   background-image:
-    linear-gradient(
-      to bottom,
+    linear-gradient(to bottom,
       rgba(0, 0, 0, 0.462),
       transparent 40%,
       transparent,
       transparent,
-      var(--couleurSecondaire) 100%
-    ),
+      var(--couleurSecondaire) 100%),
     url(../images/image\ 1.png);
-    background-repeat: no-repeat;
-    background-size: cover;
+  background-repeat: no-repeat;
+  background-size: cover;
+
   h1,
   h5,
   a {
@@ -147,10 +152,12 @@ main.hero-page {
     font-family: "Syne";
     font-weight: 900;
   }
+
   h1 {
     margin-bottom: var(--marge-moyenne);
     font-size: calc(var(--texteDesktopTitre) - 2px);
   }
+
   a {
     margin-top: var(--marge-moyenne);
     font-size: 20px;
@@ -217,9 +224,9 @@ section.produits-vedette {
 }
 
 .carousel {
-  width: 100%;
+  max-width: 1500px;
   overflow-x: auto;
-  margin: 50px 30px;
+  margin: 0 auto;
   /* TODO: A regler le carousel, le rendre plus au centre type shit */
   padding: 48px 0 24px;
   display: flex;
@@ -237,8 +244,8 @@ section.produits-vedette {
 .carousel::scroll-button(left) {
   content: "→";
   border: none;
-  background-color: var(--couleurSecondaire);
-  color: var(--couleurPrincipal);
+  background-color: var(--couleurPrincipal);
+  color: var(--couleurSecondaire);
   cursor: pointer;
   position: fixed;
   position-anchor: --carousel;
@@ -296,8 +303,7 @@ section.produits-vedette {
 }
 
 /* STYLE DES CARTES */
-.carousel-carte .carte-img {
-}
+.carousel-carte .carte-img {}
 
 /* .carousel-carte .carte-icon {
     background-color: var(--couleurSecondaire);
@@ -509,6 +515,7 @@ section.livraison-adresse {
 span {
   font-family: Syne;
 }
+
 /* *******************************************************************
 ********************************* FOOTER *****************************
 ******************************************************************* */
@@ -519,24 +526,29 @@ footer.section-p2p {
     font-weight: 400;
     color: var(--couleurSecondaire);
   }
-  a{
+
+  a {
     font-size: 20px;
     font-family: "Urbanist";
     font-weight: 100;
     color: var(--couleurSecondaire);
     text-decoration: none;
   }
+
   background-color: var(--couleurPrincipal);
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
   justify-content: space-around;
   align-items: center;
+
   img {
     width: 75px;
     margin: 0 auto;
   }
-  .p2p-reseaux, .p2p-contact {
+
+  .p2p-reseaux,
+  .p2p-contact {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -544,51 +556,57 @@ footer.section-p2p {
     margin: 24px;
     gap: 12px;
   }
+
   .p2p-infolettre {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     margin: 0 auto;
+
     form {
-        height: 200px;
-        width: 400px;
+      height: 200px;
+      width: 400px;
       background-color: var(--couleurSecondaire);
       display: flex;
       flex-direction: column;
       margin: 24px;
       border-radius: 25px;
       padding: 20px;
-      label, button{
+
+      label,
+      button {
         margin: 24px;
-            color: var(--couleurSecondaire);
-            font-family: "Syne";
-    font-weight: 900;
+        color: var(--couleurSecondaire);
+        font-family: "Syne";
+        font-weight: 900;
         border-radius: 25px;
-      padding: 10px;
-      text-align: center;
+        padding: 10px;
+        text-align: center;
         background-color: var(--couleurPrincipal);
         transition:
-      transform 0.4s ease-in-out,
-      color 0.4s ease-in-out,
-      background-color 0.4s ease-in-out,
-      font-weight 0.4s ease-in-out,
-      box-shadow 0.4s ease-in-out;
+          transform 0.4s ease-in-out,
+          color 0.4s ease-in-out,
+          background-color 0.4s ease-in-out,
+          font-weight 0.4s ease-in-out,
+          box-shadow 0.4s ease-in-out;
 
-    &:hover {
-      font-weight: 900;
-      color: var(--couleurPrincipal);
-      background-color: var(--couleurSecondaire);
-      transform: scale(1.1);
-    box-shadow: 5px 5px 6px rgba(0, 0, 0, 0.25);
-      }}
-      input{
-         border-radius: 25px;
-      padding: 10px;
-      width: 330px;
-      justify-content: center;
-      align-items: center;
-      margin: 0 auto;
+        &:hover {
+          font-weight: 900;
+          color: var(--couleurPrincipal);
+          background-color: var(--couleurSecondaire);
+          transform: scale(1.1);
+          box-shadow: 5px 5px 6px rgba(0, 0, 0, 0.25);
+        }
+      }
+
+      input {
+        border-radius: 25px;
+        padding: 10px;
+        width: 330px;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
       }
     }
   }
@@ -623,7 +641,7 @@ footer.section-p2p {
       transform 0.4s ease-in-out,
       color 0.4s ease-in-out,
       background-color 0.4s ease-in-out,
-      font-weight 0.4s ease-in-out,;
+      font-weight 0.4s ease-in-out, ;
 
     &:hover {
       font-weight: 900;
@@ -632,6 +650,7 @@ footer.section-p2p {
       transform: scale(1.1);
     }
   }
+
   .selection {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -716,15 +735,18 @@ footer.section-p2p {
     font-weight: 800;
     color: var(--couleurPrincipal);
   }
+
   h4 {
     font-size: 24px;
   }
+
   p {
     margin-left: var(--marge-petite);
     font-size: 20px;
     font-family: "Urbanist";
   }
 }
+
 /* ******************************************************************** */
 /* ***************** MENU ************************************* */
 /* ******************************************************************** */
@@ -732,6 +754,7 @@ footer.section-p2p {
   display: flex;
   flex-direction: column;
   height: 100vh;
+
   h2 {
     margin-top: var(--marge-moyenne);
     margin-left: var(--marge-petite);
@@ -740,27 +763,32 @@ footer.section-p2p {
     font-weight: 800;
     color: var(--couleurPrincipal);
   }
+
   h4 {
     margin: 0 auto;
     justify-content: center;
     text-align: center;
     font-weight: 800;
   }
+
   .menu {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+
     .midi,
     .soir {
       margin-left: 4rem;
       display: block;
       margin: 0 auto;
     }
+
     img {
       height: 500px;
       background: linear-gradient(180deg, red, black);
       filter: brightness(0.5);
       transition: 0.3s filter ease-in-out;
+
       &:hover {
         filter: brightness(1);
       }
@@ -774,28 +802,30 @@ footer.section-p2p {
 .horaire_steak {
   height: 100vh;
   display: flex;
-  background: linear-gradient(
-    to bottom,
-    var(--couleurPrincipal) 60%,
-    transparent 60%
-  );
+  background: linear-gradient(to bottom,
+      var(--couleurPrincipal) 60%,
+      transparent 60%);
 
   img {
     margin: 3rem;
   }
+
   .cote_d {
     margin: 3rem;
     display: flex;
     flex-direction: column;
   }
+
   h2 {
     color: var(--couleurSecondaire);
     font-size: 48px;
     font-family: "Syne";
   }
 }
+
 .petit_res {
   height: 40vh;
+
   h3 {
     font-family: "Syne";
     color: var(--couleurPrincipal);
@@ -806,6 +836,7 @@ footer.section-p2p {
     place-self: end center;
   }
 }
+
 .reserver_d {
   font-size: 24px;
   display: flex;
@@ -842,11 +873,13 @@ footer.section-p2p {
   display: flex;
   justify-content: center;
 }
+
 .iframes_steak {
   justify-content: center;
   align-items: center;
   display: flex;
   flex-direction: column;
+
   h2 {
     text-align: center;
     margin: 0 auto;
@@ -855,6 +888,7 @@ footer.section-p2p {
     font-weight: 800;
     color: var(--couleurPrincipal);
   }
+
   h6 {
     text-align: center;
     margin: 0 auto;
@@ -862,11 +896,13 @@ footer.section-p2p {
     font-family: "Syne";
     font-weight: 800;
     color: var(--couleurPrincipal);
+
     a {
       color: black;
     }
   }
 }
+
 /* ******************************************************************** */
 /* ***************** MÉDIA QUERYS ************************************* */
 /* ******************************************************************** */
@@ -875,8 +911,67 @@ footer.section-p2p {
     flex: 0 0 100%;
   }
 }
+
+/* ********** */
+/* TABLETTES */
+/* ********** */
+@media (min-width: 577px) and (max-width: 992px){
+  /* Entête*/
+  
+  /* Hero Page Boucherie */
+  .hero-page .hero-page-img {
+    height: 75vh;
+  }
+
+  .hero-page .hero-page-contenu {
+    gap: 18px;
+    padding: 24px;
+  }
+
+  /* Identité */
+  .identite-section {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+  }
+
+  /* Produits en vedette */
+  .carousel {
+    max-width: 100%;
+    margin: 0 auto 40px;
+    padding: 32px 20px 20px;
+  }
+
+  /* Plats pour Emporter */
+  .plats-emporter {
+    padding: 40px;
+  }
+
+  .plats-emporter .plats-emporter-grille {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* Service Traiteur */
+  
+
+}
+
+
+/* MOBILE */
+@media (max-width: 576px){
+
+}
+
+
+
+
+
+
+
 /*TRANSITION*/
-.transition{
+.transition {
   position: fixed;
   top: 0;
   left: -100%;
@@ -887,9 +982,11 @@ footer.section-p2p {
   transition: 1s;
   will-change: transform;
 }
-.transition_div.animate_in{
- transform: translateX(100%);
+
+.transition_div.animate_in {
+  transform: translateX(100%);
 }
-.transition_div.animate_out{
+
+.transition_div.animate_out {
   transform: translateX(200%);
 }
