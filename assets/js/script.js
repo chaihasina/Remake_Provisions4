@@ -1,3 +1,5 @@
+
+
 const siteHeader = document.querySelector("header");
 
 if (siteHeader) {
@@ -9,11 +11,38 @@ if (siteHeader) {
     updateStickyHeader();
 }
 
+
+/* TRANSITION
 const main = document.querySelector('main');
-const links = [...document.querySelector('a')];
+const links = document.querySelectorAll('a');
 const transitionDiv = document.querySelector('.transition_div');
 
 links.forEach(link => {
-    el.preventDefault();
-    const url = e
-})
+    link.addEventListener('click', async e =>{
+        e.preventDefault();
+        const url = e.target.href;
+        startTransition(url);
+        const pathname = new URL(url).pathname;
+        history.pushState(null, '', pathname);
+    });
+});
+
+window.addEventListener('popstate', e =>{
+    const url = window.location.pathname;
+    startTransition(url);
+});
+
+const startTransition = async (url) => {
+    const html = await fetch (url);
+    const htmlString = await html.text();
+    const parser = new DOMParser();
+    const parsedhtml = parser.parseFromString(htmlString, 'text/html').querySelector('main')
+
+    main.classList.add('hidden');
+
+    main.addEventListener('transitionend', () =>{
+        main.innerHTML = parsedhtml.innerHTML;
+        main.classList.remove('hidden');
+    }, {once:true});
+}
+*/

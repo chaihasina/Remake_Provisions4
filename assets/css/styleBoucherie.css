@@ -971,7 +971,7 @@ footer.section-p2p {
 
 
 /*TRANSITION*/
-.transition {
+.transition{
   position: fixed;
   top: 0;
   left: -100%;
@@ -982,11 +982,9 @@ footer.section-p2p {
   transition: 1s;
   will-change: transform;
 }
-
-.transition_div.animate_in {
-  transform: translateX(100%);
+.transition_div.animate_in{
+ transform: translateX(100%);
 }
-
-.transition_div.animate_out {
+.transition_div.animate_out{
   transform: translateX(200%);
 }
