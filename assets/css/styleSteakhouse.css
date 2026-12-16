@@ -1,0 +1,641 @@
+/* *******************************************************************
+********************************* MAIN *******************************
+******************************************************************* */
+* {
+  margin: 0;
+  padding: 0;
+}
+/* ****************************** HERO PAGE Steakhouse ************************ */
+.hero-page-steakhouse {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+  height: 100vh;
+  background-image:
+    linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.462),
+      transparent 40%,
+      transparent,
+      transparent,
+      var(--couleurSecondaire) 100%),
+    url(../images/image\ 1.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  h1,
+  h5,
+  a {
+    margin: 20px auto;
+    color: var(--couleurSecondaire);
+    font-family: "Syne";
+    font-weight: 900;
+  }
+
+  h1 {
+    margin-bottom: var(--marge-moyenne);
+    font-size: calc(var(--texteDesktopTitre) - 2px);
+  }
+
+  a {
+    margin-top: var(--marge-moyenne);
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    place-self: end center;
+    margin-bottom: 6rem;
+    z-index: 3;
+    color: var(--couleurSecondaire);
+    font-family: Syne;
+    font-weight: 700;
+    text-decoration: none;
+    background-color: var(--couleurPrincipal);
+    padding: 20px;
+    transition:
+      transform 0.4s ease-in-out,
+      color 0.4s ease-in-out,
+      background-color 0.4s ease-in-out,
+      font-weight 0.4s ease-in-out,
+      animation 0.4s ease-in-out;
+
+    &:hover {
+      font-weight: 900;
+      color: var(--couleurPrincipal);
+      background-color: var(--couleurSecondaire);
+      transform: scale(1.1);
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-page-steakhouse {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 18px;
+  }
+}
+
+
+#steak {
+  background-color: var(--couleurSecondaire);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ******************************************************************** */
+/* ***************** DESC STEAKHOUSE ************************************* */
+/* ******************************************************************** */
+.desc-steakhouse {
+  height: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  h2,
+  h4 {
+    margin-bottom: var(--marge-moyenne);
+    margin-top: var(--marge-moyenne);
+    margin-left: var(--marge-petite);
+    font-size: var(--texteDesktopTitreSecondaire);
+    font-family: "Syne";
+    font-weight: 800;
+    color: var(--couleurPrincipal);
+  }
+
+  h4 {
+    font-size: 24px;
+  }
+
+  p {
+    margin-left: var(--marge-petite);
+    font-size: 20px;
+    font-family: "Urbanist";
+  }
+}
+
+.desc-steakhouse .caroussel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 24px 20px;
+}
+
+.desc-steakhouse .caroussel img {
+  flex: 0 0 20em;
+  width: 20em;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  scroll-snap-align: start;
+}
+
+/* ******************************************************************** */
+/* ***************** MENU ************************************* */
+/* ******************************************************************** */
+.menus {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+
+  h2 {
+    margin-top: var(--marge-moyenne);
+    margin-left: var(--marge-petite);
+    font-size: var(--texteDesktopTitreSecondaire);
+    font-family: "Syne";
+    font-weight: 800;
+    color: var(--couleurPrincipal);
+    margin-bottom: 3rem;
+  }
+
+  h4 {
+    margin: 0 auto;
+    justify-content: center;
+    text-align: center;
+    font-weight: 800;
+    font-family: "Syne";
+    font-weight: 800;
+    color: var(--couleurPrincipal);
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    .midi,
+    .soir {
+      margin-left: 4rem;
+      display: block;
+      margin: 0 auto;
+    }
+
+    img {
+      height: 500px;
+      background: linear-gradient(180deg, red, black);
+      filter: brightness(0.5);
+      transition: 0.3s filter ease-in-out;
+
+      &:hover {
+        filter: brightness(1);
+      }
+    }
+  }
+}
+.horaire_steak {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: linear-gradient(to bottom,
+      var(--couleurPrincipal) 60%,
+      transparent 60%);
+}
+
+.cote_g,
+.cote_d {
+  box-sizing: border-box;
+  min-width: 0;
+  flex: 1 1 500px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.cote_g img {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 24px;
+  margin: 0 auto;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+}
+
+.cote_d {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.cote_d h2 {
+  margin-bottom: 0.75rem;
+  color: var(--couleurSecondaire);
+  font-family: "Syne";
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.cote_d p {
+  margin-bottom: 1.25rem;
+  font-family: "Urbanist";
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.cote_d iframe {
+  display: block;
+  width: min(100%, 500px);
+  height: 320px;
+  margin: 1.25rem auto;
+  border: 0;
+  border-radius: 16px;
+}
+
+.cote_d span {
+  display: block;
+  font-family: "Urbanist";
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 992px) {
+
+  /* MENUS SECTIONS STEAK */
+
+  h2 {
+    text-align: center;
+
+  }
+
+  .menus {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      align-items: center;
+    }
+  }
+
+  /* ******************************************************************** */
+  /* ***************** HORAIRE ************************************* */
+  /* ******************************************************************** */
+  .horaire_steak {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 2rem 1.5rem;
+    background: linear-gradient(to bottom,
+        var(--couleurPrincipal) 60%,
+        transparent 60%);
+  }
+
+  .cote_g,
+  .cote_d {
+    flex: 0 1 auto;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+.petit_res {
+  height: auto;
+  padding: 2.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+
+  h3 {
+    font-family: "Syne";
+    color: var(--couleurPrincipal);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    text-align: center;
+  }
+}
+
+.reserver_d {
+  font-size: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  z-index: 3;
+  color: var(--couleurSecondaire);
+  font-family: Syne;
+  font-weight: 700;
+  text-decoration: none;
+  background-color: var(--couleurPrincipal);
+  padding: 20px;
+  transition:
+    transform 0.4s ease-in-out,
+    color 0.4s ease-in-out,
+    background-color 0.4s ease-in-out,
+    font-weight 0.4s ease-in-out,
+    animation 0.4s ease-in-out;
+
+  &:hover {
+    font-weight: 900;
+    color: var(--couleurPrincipal);
+    background-color: var(--couleurSecondaire);
+    transform: scale(1.1);
+  }
+}
+
+@media (max-width: 768px) {
+  .desc-steakhouse .caroussel img {
+    flex-basis: 80%;
+    width: 80%;
+  }
+
+  .horaire_steak {
+    background: var(--couleurPrincipal);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+  }
+
+  .horaire_steak .cote_g {
+    flex: 0 1 auto;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .horaire_steak .cote_g img {
+    border-radius: 24px;
+  }
+
+  .horaire_steak .cote_d {
+    flex: 0 1 auto;
+    width: 100%;
+    padding: 1.25rem 1rem;
+  }
+
+  .horaire_steak .cote_d iframe {
+    width: 100%;
+    max-width: 500px;
+    height: min(300px, 75vw);
+  }
+
+  .petit_res {
+    padding: 2rem 1rem;
+  }
+}
+.presse {
+  padding: 30px;
+  background-color: var(--couleurPrincipal);
+  margin-bottom: 3rem;
+  display: flex;
+  justify-content: center;
+  p{font-family: Urbanist;
+  font-size: 20px;
+text-align: center;
+}
+.lapresse, .gazette{
+  margin: 0 auto;
+  justify-content: center;
+  figure img{
+    justify-content: center;
+    display: block;
+    margin: 0 auto;
+    width: 250px;
+    margin-bottom: 10px;
+  }
+}
+}
+/* ******************************************************************** */
+/* ***************** RESEAUX ************************************* */
+/* ******************************************************************** */
+@media (max-width: 768px) {
+  .presse {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.iframes_steak {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+
+  h2 {
+    text-align: center;
+    margin: 0 auto;
+    font-size: var(--texteDesktopTitreSecondaire);
+    font-family: "Syne";
+    font-weight: 800;
+    color: var(--couleurPrincipal);
+  }
+
+  h6 {
+    text-align: center;
+    margin: 0 auto;
+    font-size: 10px;
+    font-family: "Syne";
+    font-weight: 800;
+    color: var(--couleurPrincipal);
+
+    a {
+      color: black;
+    }
+  }
+}
+.cont_res {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.cont_res .res {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  width: 100%;
+  max-width: 1100px;
+  min-width: 0;
+  gap: 1.5rem;
+  box-sizing: border-box;
+}
+
+.cont_res .res .fb-wrapper,
+.cont_res .res iframe {
+  width: min(100%, 500px);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.cont_res .res iframe {
+  display: block;
+  width: 100%;
+  height: 340px;
+}
+/* ******************************************************************** */
+/* ***************** MÉDIA QUERYS ************************************* */
+/* ******************************************************************** */
+/* @media (max-width: 500px) {
+  .carousel-carte {
+    flex: 0 0 100%;
+  }
+} */
+
+/* ********** */
+/* TABLETTES */
+/* ********** */
+@media (max-width: 992px) {
+  .cont_res .res {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Hero Page Boucherie */
+  .hero-page .hero-page-img {
+    height: 75vh;
+    min-height: 420px;
+  }
+
+  /* Identité */
+  .identite-section {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(20px, 4vw, 30px);
+    padding: 20px;
+    text-align: center;
+  }
+
+  /* Produits en vedette */
+  .carousel {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 32px 20px 20px;
+    scroll-padding-inline: 20px;
+  }
+
+  /* Plats pour Emporter */
+  .plats-emporter {
+    padding: clamp(20px, 4vw, 40px);
+  }
+
+  .plats-emporter .plats-emporter-grille {
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(8px, 2vw, 16px);
+  }
+
+  .plats-emporter .plats-emporter-grille img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  /* Service Traiteur */
+  section.service-traiteur {
+    padding: clamp(32px, 7vw, 70px) clamp(20px, 6vw, 60px)
+  }
+
+  .service-traiteur figure {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(30px, 6vw, 60px);
+  }
+
+  .service-traiteur-img {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .service-traiteur .service-traiteur-info {
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  /* Livraison et adresse */
+  section.livraison-adresse {
+    flex-direction: column;
+    gap: clamp(30px, 6vw, 60px);
+    padding: clamp(32px, 5vw, 50px);
+  }
+
+  .livraison-adresse .adresse {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+
+  .adresse iframe {
+    width: 100%;
+  }
+
+  /* Pied de page */
+  footer.section-p2p {
+    flex-direction: column;
+  }
+
+  .section-p2p .p2p-infolettre {
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  footer.section-p2p .p2p-infolettre form {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    margin: 24px 0;
+    box-sizing: border-box;
+  }
+
+  footer.section-p2p .p2p-infolettre form input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+
+/* MOBILE */
+@media (max-width: 576px) {
+
+  /* Produits en vedette */
+  .carousel-carte {
+    flex-grow: 0;
+    flex-shrink: 0;
+    width: 80%;
+    max-width: 320px;
+  }
+
+  .carousel::scroll-button(left),
+  .carousel::scroll-button(right) {
+    display: none;
+  }
+
+  /* Pied de Page */
+  footer.section-p2p .p2p-infolettre form {
+    padding: 16px;
+  }
+
+  footer.section-p2p .p2p-infolettre label,
+  button {
+    margin: 8px 0;
+  }
+
+}
+
+.transition {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100vh;
+  background-color: black;
+  z-index: 10;
+  transition: 1s;
+  will-change: transform;
+}
+
+.transition_div.animate_in {
+  transform: translateX(100%);
+}
+
+.transition_div.animate_out {
+  transform: translateX(200%);
+}
