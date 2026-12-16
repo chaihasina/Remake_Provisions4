@@ -135,9 +135,7 @@ nav.entete .icone-entete {
   .menu-burger-mobile {
     display: block;
     background-color: var(--couleurPrincipal);
-    color: var(--couleurSecondaire);
-    font-family: Syne;
-    font-size: var(--texteDesktopTitreSecondaire);
+
     height: 100vh;
     width: 100%;
     position: fixed;
@@ -147,6 +145,18 @@ nav.entete .icone-entete {
     padding-top: 100px;
     transform: translateX(100%);
     transition: 0.3s ease;
+  }
+
+  .menu-burger-mobile a {
+    color: var(--couleurSecondaire);
+    text-decoration: none;
+    font-family: Syne;
+    font-size: var(--texteDesktopTitreSecondaire);
+  }
+
+  .menu-burger-mobile ul {
+    list-style: none;
+    gap: 60px;
   }
 
   .menu-burger-mobile.active {
