@@ -740,7 +740,7 @@ footer.section-p2p {
 /* ***************** DESC STEAKHOUSE ************************************* */
 /* ******************************************************************** */
 .desc-steakhouse {
-  height: 100vh;
+  height: auto;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -765,6 +765,24 @@ footer.section-p2p {
     font-size: 20px;
     font-family: "Urbanist";
   }
+}
+
+.desc-steakhouse .caroussel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 24px 20px;
+}
+
+.desc-steakhouse .caroussel img {
+  flex: 0 0 20em;
+  width: 20em;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  scroll-snap-align: start;
 }
 
 /* ******************************************************************** */
@@ -824,8 +842,8 @@ footer.section-p2p {
   flex-direction: row;
   align-items: center;
   justify-content: space-around;
-  gap: 3rem;
-  padding: 3rem;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
   background: linear-gradient(to bottom,
       var(--couleurPrincipal) 60%,
       transparent 60%);
@@ -833,7 +851,7 @@ footer.section-p2p {
 
 .cote_g,
 .cote_d {
-
+  box-sizing: border-box;
   min-width: 0;
   flex: 1 1 500px;
   width: 100%;
@@ -845,20 +863,44 @@ footer.section-p2p {
   width: 100%;
   max-width: 500px;
   height: auto;
-  border-radius: 50px;
+  border-radius: 24px;
   margin: 0 auto;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
 }
 
 .cote_d {
+  padding: clamp(1.25rem, 3vw, 2rem);
   text-align: center;
+}
+
+.cote_d h2 {
+  margin-bottom: 0.75rem;
+  color: var(--couleurSecondaire);
+  font-family: "Syne";
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.cote_d p {
+  margin-bottom: 1.25rem;
+  font-family: "Urbanist";
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.6;
 }
 
 .cote_d iframe {
   display: block;
   width: min(100%, 500px);
-  height: 300px;
-  margin: 1.5rem auto;
+  height: 320px;
+  margin: 1.25rem auto;
   border: 0;
+  border-radius: 16px;
+}
+
+.cote_d span {
+  display: block;
+  font-family: "Urbanist";
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 @media (max-width: 992px) {
@@ -890,21 +932,11 @@ footer.section-p2p {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.25rem;
     padding: 2rem 1.5rem;
     background: linear-gradient(to bottom,
         var(--couleurPrincipal) 60%,
         transparent 60%);
-    h2 {
-      color: var(--couleurSecondaire);
-      font-size: clamp(32px, 7vw, 48px);
-      font-family: "Syne";
-    }
-
-    p {
-      font-family: Urbanist;
-      text-align: center;
-    }
   }
 
   .cote_g,
@@ -917,16 +949,18 @@ footer.section-p2p {
 }
 
 .petit_res {
-  height: 40vh;
+  height: auto;
+  padding: 2.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
 
   h3 {
     font-family: "Syne";
     color: var(--couleurPrincipal);
-    font-size: 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    place-self: end center;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    text-align: center;
   }
 }
 
@@ -935,8 +969,7 @@ footer.section-p2p {
   display: flex;
   justify-content: center;
   align-items: center;
-  place-self: end center;
-  margin-bottom: 6rem;
+  margin: 0 auto;
   z-index: 3;
   color: var(--couleurSecondaire);
   font-family: Syne;
@@ -960,32 +993,32 @@ footer.section-p2p {
 }
 
 @media (max-width: 768px) {
+  .desc-steakhouse .caroussel img {
+    flex-basis: 80%;
+    width: 80%;
+  }
+
   .horaire_steak {
     background: var(--couleurPrincipal);
     display: flex;
     flex-direction: column;
-    padding: 2rem ;
+    padding: 1.5rem 1rem;
   }
 
   .horaire_steak .cote_g {
-    box-sizing: border-box;
     flex: 0 1 auto;
     width: 100%;
     margin: 0 auto;
   }
 
   .horaire_steak .cote_g img {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 0 auto;
     border-radius: 24px;
   }
 
   .horaire_steak .cote_d {
-    box-sizing: border-box;
     flex: 0 1 auto;
     width: 100%;
+    padding: 1.25rem 1rem;
   }
 
   .horaire_steak .cote_d iframe {
@@ -993,16 +1026,42 @@ footer.section-p2p {
     max-width: 500px;
     height: min(300px, 75vw);
   }
-}
 
+  .petit_res {
+    padding: 2rem 1rem;
+  }
+}
+.presse {
+  padding: 30px;
+  background-color: var(--couleurPrincipal);
+  margin-bottom: 3rem;
+  display: flex;
+  justify-content: center;
+  p{font-family: Urbanist;
+  font-size: 20px;
+text-align: center;
+}
+.lapresse, .gazette{
+  margin: 0 auto;
+  justify-content: center;
+  figure img{
+    justify-content: center;
+    display: block;
+    margin: 0 auto;
+    width: 250px;
+    margin-bottom: 10px;
+  }
+}
+}
 /* ******************************************************************** */
 /* ***************** RESEAUX ************************************* */
 /* ******************************************************************** */
-.presse {
-  display: flex;
-  justify-content: center;
+@media (max-width: 768px) {
+  .presse {
+    display: flex;
+    flex-direction: column;
+  }
 }
-
 .iframes_steak {
   justify-content: center;
   align-items: center;
@@ -1031,7 +1090,35 @@ footer.section-p2p {
     }
   }
 }
+.cont_res {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
 
+.cont_res .res {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  width: 100%;
+  max-width: 1100px;
+  min-width: 0;
+  gap: 1.5rem;
+  box-sizing: border-box;
+}
+
+.cont_res .res .fb-wrapper,
+.cont_res .res iframe {
+  width: min(100%, 500px);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.cont_res .res iframe {
+  display: block;
+  width: 100%;
+  height: 340px;
+}
 /* ******************************************************************** */
 /* ***************** MÉDIA QUERYS ************************************* */
 /* ******************************************************************** */
@@ -1045,6 +1132,10 @@ footer.section-p2p {
 /* TABLETTES */
 /* ********** */
 @media (max-width: 992px) {
+  .cont_res .res {
+    flex-direction: column;
+    align-items: center;
+  }
 
   /* MENU BURGER */
   .menu-burger-mobile {
