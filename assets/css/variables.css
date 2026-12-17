@@ -24,13 +24,24 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
   transition: 0.3s ease;
   text-decoration: none;
-  padding: 5px clamp(24px, 5vw, 60px);
+  padding: 5px clamp(24px, 5vw, 20px);
   width: fit-content;
 }
 
 .bouton:hover {
   transform: scale(1.1);
   transition: 0.3s ease;
+}
+
+.produits-vedette .bouton,
+.plats-emporter .bouton {
+  background-color: var(--couleurPrincipal);
+  color: var(--couleurSecondaire);
+}
+
+.bouton-conteneur {
+  display: flex;
+  justify-content: center;
 }
 
 /* FONT FAMILY */
