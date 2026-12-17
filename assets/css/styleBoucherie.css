@@ -48,7 +48,7 @@ section.hero-page {
 section.identite {
   background-color: var(--couleurPrincipal);
   color: var(--couleurSecondaire);
-  font-family: "Urbanist";
+  font-family: Urbanist;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -86,9 +86,9 @@ section.produits-vedette {
   overflow-x: auto;
   margin: 0 auto;
   /* TODO: A regler le carousel, le rendre plus au centre type shit */
-  padding: 48px 0 24px;
+  padding: 48px 0 var(--taille-24);
   display: flex;
-  gap: 16px;
+  gap: var(--taille-16);
   scroll-behavior: smooth;
   anchor-name: --carousel;
   scroll-snap-type: x mandatory;
@@ -132,11 +132,11 @@ section.produits-vedette {
   color: var(--couleurSecondaire);
   scroll-snap-align: left;
   flex: 0 0 20em;
-  gap: 16px;
+  gap: var(--taille-16);
   aspect-ratio: 4 / 3;
   /* min-height: 450px; */
   background-color: var(--couleurPrincipal);
-  padding: 16px;
+  padding: var(--taille-16);
   border-radius: 8px;
   text-align: left;
 
@@ -257,14 +257,14 @@ section.plats-emporter h2 {
 /* ***************************************************************** */
 section.service-traiteur {
   background-color: var(--couleurPrincipal);
-  padding: 100px;
+  padding: var(--taille-100);
 }
 
 .service-traiteur figure {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 100px;
+  gap: var(--taille-100);
 }
 
 .service-traiteur-img {
@@ -412,7 +412,7 @@ span {
 
   .plats-emporter .plats-emporter-grille {
     grid-template-columns: repeat(2, 1fr);
-    gap: clamp(8px, 2vw, 16px);
+    gap: clamp(8px, 2vw, var(--taille-16));
   }
 
   .plats-emporter .plats-emporter-grille img {
@@ -439,7 +439,7 @@ span {
   .service-traiteur .service-traiteur-info {
     align-items: center;
     text-align: center;
-    gap: 24px;
+    gap: var(--taille-24);
   }
 
   /* Livraison et adresse */
@@ -474,7 +474,7 @@ span {
     width: 100%;
     max-width: 400px;
     height: auto;
-    margin: 24px 0;
+    margin: var(--taille-24) 0;
     box-sizing: border-box;
   }
 
@@ -503,7 +503,7 @@ span {
 
   /* Pied de Page */
   footer.section-p2p .p2p-infolettre form {
-    padding: 16px;
+    padding: var(--taille-16);
   }
 
   footer.section-p2p .p2p-infolettre label,
@@ -549,7 +549,7 @@ span {
 @keyframes glissementVersLaGauche {
   from {
     opacity: 0;
-    translate: 100px 0;
+    translate: var(--taille-100) 0;
   }
 
   to {
