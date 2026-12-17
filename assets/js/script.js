@@ -12,40 +12,27 @@ if (siteHeader) {
 }
 
 
-/* TRANSITION
-const main = document.querySelector('main');
-const links = document.querySelectorAll('a');
-const transitionDiv = document.querySelector('.transition_div');
-
-links.forEach(link => {
-    link.addEventListener('click', async e =>{
-        e.preventDefault();
-        const url = e.target.href;
-        startTransition(url);
-        const pathname = new URL(url).pathname;
-        history.pushState(null, '', pathname);
+const transitionDiv = document.querySelector(".transition_div");
+if (transitionDiv) {
+    window.requestAnimationFrame(() => {
+        transitionDiv.classList.add("animate_in");
+        window.requestAnimationFrame(() => {
+            transitionDiv.classList.remove("animate_in");
+            transitionDiv.classList.add("animate_out");
+        });
     });
-});
 
-window.addEventListener('popstate', e =>{
-    const url = window.location.pathname;
-    startTransition(url);
-});
-
-const startTransition = async (url) => {
-    const html = await fetch (url);
-    const htmlString = await html.text();
-    const parser = new DOMParser();
-    const parsedhtml = parser.parseFromString(htmlString, 'text/html').querySelector('main')
-
-    main.classList.add('hidden');
-
-    main.addEventListener('transitionend', () =>{
-        main.innerHTML = parsedhtml.innerHTML;
-        main.classList.remove('hidden');
-    }, {once:true});
+    document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+            transitionDiv.classList.remove("animate_out");
+            transitionDiv.classList.add("animate_in");
+            window.setTimeout(() => {
+                window.location.href = link.href;
+            }, 1000);
+        });
+    });
 }
-*/
 
 const carousselGroupe = document.querySelector(".caroussel-groupe");
 if (carousselGroupe) {

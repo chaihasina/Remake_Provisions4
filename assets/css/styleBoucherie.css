@@ -88,7 +88,7 @@ section.produits-vedette {
   /* TODO: A regler le carousel, le rendre plus au centre type shit */
   padding: 48px 0 var(--taille-24);
   display: flex;
-  gap: var(--taille-16);
+  gap: var(--taille-16px);
   scroll-behavior: smooth;
   anchor-name: --carousel;
   scroll-snap-type: x mandatory;
@@ -567,13 +567,14 @@ span {
 
 /* ======================== */
 /*TRANSITION*/
-.transition {
+.transition,
+.transition_div {
   position: fixed;
   top: 0;
   left: -100%;
   width: 100%;
   height: 100vh;
-  background-color: black;
+  background-color: var(--couleurPrincipal);
   z-index: 10;
   transition: 1s;
   will-change: transform;

@@ -154,8 +154,8 @@
 .caroussel-groupe {
   display: flex;
   flex: none;
-  gap: var(--taille-16);
-  padding-right: var(--taille-16);
+  gap: var(--taille-24px);
+  padding-right: var(--taille-24px);
 }
 
 @keyframes defilement {
@@ -705,13 +705,14 @@ text-align: center;
 
 }
 
-.transition {
+.transition,
+.transition_div {
   position: fixed;
   top: 0;
   left: -100%;
   width: 100%;
   height: 100vh;
-  background-color: black;
+  background-color: var(--couleurPrincipal);
   z-index: 10;
   transition: 1s;
   will-change: transform;
