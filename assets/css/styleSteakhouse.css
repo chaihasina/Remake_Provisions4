@@ -119,13 +119,47 @@
   }
 }
 
+@keyframes texteMonte {
+  from {
+    opacity: 0;
+    translate: 0 60px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.desc-steakhouse .info > h2,
+.desc-steakhouse .info > p {
+  animation: texteMonte 0.8s ease-out both;
+}
+
 .desc-steakhouse .caroussel {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
+  overflow: hidden;
   padding: 24px 20px;
+}
+
+.caroussel-track {
+  display: flex;
+  width: max-content;
+  animation: defilement 35s linear infinite;
+}
+
+.desc-steakhouse .caroussel:hover .caroussel-track {
+  animation-play-state: paused;
+}
+
+.caroussel-groupe {
+  display: flex;
+  flex: none;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+@keyframes defilement {
+  to { transform: translateX(-50%); }
 }
 
 .desc-steakhouse .caroussel img {
@@ -134,7 +168,11 @@
   height: 200px;
   object-fit: cover;
   border-radius: 8px;
-  scroll-snap-align: start;
+  transition: transform 0.3s ease;
+}
+
+.desc-steakhouse .caroussel img:hover {
+  transform: scale(1.08);
 }
 
 /* ******************************************************************** */
@@ -189,6 +227,48 @@
     }
   }
 }
+
+.menu-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.menu-lightbox:target {
+  z-index: 2000;
+  opacity: 1;
+  visibility: visible;
+}
+
+.menu-lightbox-fond {
+  position: absolute;
+  inset: 0;
+}
+
+.menu-lightbox img {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.menu-lightbox-fermer {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  z-index: 1;
+  color: var(--couleurSecondaire);
+  font: 36px/1 "Syne", sans-serif;
+  text-decoration: none;
+}
+
 .horaire_steak {
   display: flex;
   flex-direction: row;
@@ -346,8 +426,8 @@
 
 @media (max-width: 768px) {
   .desc-steakhouse .caroussel img {
-    flex-basis: 80%;
-    width: 80%;
+    flex-basis: 80vw;
+    width: 80vw;
   }
 
   .horaire_steak {
@@ -460,13 +540,18 @@ text-align: center;
 }
 
 .cont_res .res .fb-wrapper,
-.cont_res .res iframe {
+.cont_res .res .instagram-media {
   width: min(100%, 500px);
   max-width: 100%;
   min-width: 0;
 }
 
-.cont_res .res iframe {
+.cont_res .res .instagram-media {
+  border-radius: 25px;
+  overflow: hidden;
+}
+
+.cont_res .res .fb-wrapper iframe {
   display: block;
   width: 100%;
   height: 340px;

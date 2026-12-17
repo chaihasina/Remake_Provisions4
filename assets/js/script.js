@@ -47,6 +47,13 @@ const startTransition = async (url) => {
 }
 */
 
+const carousselGroupe = document.querySelector(".caroussel-groupe");
+if (carousselGroupe) {
+    const copie = carousselGroupe.cloneNode(true);
+    copie.setAttribute("aria-hidden", "true");
+    carousselGroupe.parentElement.append(copie);
+}
+
 // MENU BURGER
 const menuBurger = document.querySelector('.menu-burger');
 const menuBurgerMobile = document.querySelector('.menu-burger-mobile');
