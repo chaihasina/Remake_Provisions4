@@ -78,6 +78,7 @@ section.identite {
 
 section.produits-vedette {
   background-color: var(--couleurSecondaire);
+  padding-bottom: 40px;
 }
 
 .carousel {
@@ -160,12 +161,6 @@ section.produits-vedette {
 }
 
 /* STYLE DES CARTES */
-.carousel-carte .carte-img {}
-
-/* .carousel-carte .carte-icon {
-    background-color: var(--couleurSecondaire);
-
-} */
 .carousel-carte .material-symbols-outlined {
   transform: scale(1);
   transition: 0.3s ease-in-out;
@@ -227,6 +222,7 @@ section.plats-emporter h2 {
 }
 
 .plats-emporter .plats-emporter-grille img {
+  display: block;
   aspect-ratio: 2/2;
 }
 
