@@ -1,17 +1,20 @@
 :root {
-    /* ***************************  COULEURS *************** */
-    --couleurPrincipal: #D64B34;
-    --couleurSecondaire: #FDF8F1;
-    --couleurTexteNoir: #000000;
+  /* ***************************  COULEURS *************** */
+  --couleurPrincipal: #D64B34;
+  --couleurSecondaire: #FDF8F1;
+  --couleurTexteNoir: #000000;
 
-    /* ************** TAILLE DES TEXTES ******************* */
-    --texteDesktopTitre: clamp(28px, 5vw, 60px); /* à ajuster */
-    --texteDesktopTitreSecondaire: clamp(20px, 3vw, 36px); /* à ajuster */
-    --texteDesktopParagraphe: clamp(16px, 1.3vw, 18px); /* à modifier */
+  /* ************** TAILLE DES TEXTES ******************* */
+  --texteDesktopTitre: clamp(28px, 5vw, 60px);
+  /* à ajuster */
+  --texteDesktopTitreSecondaire: clamp(20px, 3vw, 36px);
+  /* à ajuster */
+  --texteDesktopParagraphe: clamp(16px, 1.3vw, 18px);
+  /* à modifier */
 
-    /* ESPACEMENTS */
-    --marge-petite: 20px;
-    --marge-moyenne: 32px;
+  /* ESPACEMENTS */
+  --marge-petite: 20px;
+  --marge-moyenne: 32px;
 }
 
 .bouton {
@@ -61,12 +64,13 @@
   font-weight: <weight>;
   font-style: normal;
 } */
- body{
+body {
   box-sizing: border-box;
   margin: 0;
- }
-
-/* HEADER partagé par les trois pages */
+}
+/* ************************************ */
+/** HEADER partagé par les trois pages **/
+/* ************************************* */
 header {
   position: sticky;
   top: 0;
@@ -134,6 +138,105 @@ nav.entete .icone-entete {
   display: none;
 }
 
+/* *******************************************************************
+********************************* FOOTER *****************************
+******************************************************************* */
+footer.section-p2p {
+  h2 {
+    font-size: 24px;
+    font-family: "Syne";
+    font-weight: 400;
+    color: var(--couleurSecondaire);
+  }
+
+  a {
+    font-size: 20px;
+    font-family: "Urbanist";
+    font-weight: 100;
+    color: var(--couleurSecondaire);
+    text-decoration: none;
+  }
+
+  background-color: var(--couleurPrincipal);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+
+  img {
+    width: 75px;
+    margin: 0 auto;
+  }
+
+  .p2p-reseaux,
+  .p2p-contact {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 24px;
+    gap: 12px;
+  }
+
+  .p2p-infolettre {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+
+    form {
+      height: auto;
+      width: 100%;
+      max-width: 300px;
+      background-color: var(--couleurSecondaire);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 16px 0;
+      border-radius: 25px;
+      padding: 20px;
+      box-sizing: border-box;
+
+      label,
+      button {
+        margin: 0;
+        color: var(--couleurSecondaire);
+        font-family: "Syne";
+        font-weight: 900;
+        border-radius: 25px;
+        padding: 10px;
+        text-align: center;
+        background-color: var(--couleurPrincipal);
+        transition:
+          transform 0.4s ease-in-out,
+          color 0.4s ease-in-out,
+          background-color 0.4s ease-in-out,
+          font-weight 0.4s ease-in-out,
+          box-shadow 0.4s ease-in-out;
+
+        &:hover {
+          font-weight: 900;
+          color: var(--couleurPrincipal);
+          background-color: var(--couleurSecondaire);
+          transform: scale(1.1);
+          box-shadow: 5px 5px 6px rgba(0, 0, 0, 0.25);
+        }
+      }
+
+      input {
+        border-radius: 25px;
+        padding: 10px;
+        width: 230px;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+      }
+    }
+  }
+}
+
+
 @media (max-width: 600px) {
   nav.entete {
     justify-content: center;
@@ -191,6 +294,20 @@ nav.entete .icone-entete {
     flex-wrap: wrap;
     justify-content: center;
     gap: clamp(10px, 2vw, 24px);
+  }
+
+  footer.section-p2p {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  footer.section-p2p .p2p-infolettre {
+    width: 100%;
+  }
+
+  footer.section-p2p .p2p-infolettre form {
+    max-width: 300px;
   }
 }
 
