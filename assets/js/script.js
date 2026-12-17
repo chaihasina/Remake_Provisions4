@@ -54,11 +54,26 @@ if (carousselGroupe) {
     carousselGroupe.parentElement.append(copie);
 }
 
+// RETOUR EN HAUT
+document.querySelectorAll(".retour-haut").forEach((bouton) => {
+    bouton.addEventListener("click", (event) => {
+        event.preventDefault();
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: "smooth"
+        });
+        history.replaceState(null, "", window.location.pathname);
+    });
+});
+
 // MENU BURGER
 const menuBurger = document.querySelector('.menu-burger');
 const menuBurgerMobile = document.querySelector('.menu-burger-mobile');
 
-menuBurger.addEventListener('click', () => {
-    menuBurger.classList.toggle('active');
-    menuBurgerMobile.classList.toggle('active');
-})
+if (menuBurger && menuBurgerMobile) {
+    menuBurger.addEventListener('click', () => {
+        menuBurger.classList.toggle('active');
+        menuBurgerMobile.classList.toggle('active');
+    });
+}
