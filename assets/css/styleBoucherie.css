@@ -373,12 +373,6 @@ span {
 /* ******************************************************************** */
 /* ***************** MÉDIA QUERYS ************************************* */
 /* ******************************************************************** */
-/* @media (max-width: 500px) {
-  .carousel-carte {
-    flex: 0 0 100%;
-  }
-} */
-
 /* ********** */
 /* TABLETTES */
 /* ********** */
@@ -535,7 +529,8 @@ span {
 .identite-titre,
 .identite-section>div,
 .service-traiteur-img,
-.service-traiteur-info {
+.service-traiteur-info,
+.livraison-adresse {
   animation: texteMonte linear both;
   animation-timeline: view();
   animation-range: entry 0% entry 60%;
