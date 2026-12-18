@@ -81,7 +81,6 @@
   }
 }
 
-
 #steak {
   background-color: var(--couleurSecondaire);
   display: flex;
@@ -261,7 +260,6 @@
 
   h2 {
     text-align: center;
-
   }
 
   .menus {
@@ -474,12 +472,6 @@ text-align: center;
 /* ******************************************************************** */
 /* ***************** MÉDIA QUERYS ************************************* */
 /* ******************************************************************** */
-/* @media (max-width: 500px) {
-  .carousel-carte {
-    flex: 0 0 100%;
-  }
-} */
-
 /* ********** */
 /* TABLETTES */
 /* ********** */
@@ -591,7 +583,6 @@ text-align: center;
   }
 }
 
-
 /* MOBILE */
 @media (max-width: 576px) {
 
@@ -617,7 +608,6 @@ text-align: center;
   button {
     margin: 8px 0;
   }
-
 }
 
 .transition {

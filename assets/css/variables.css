@@ -6,12 +6,8 @@
 
   /* ************** TAILLE DES TEXTES ******************* */
   --texteDesktopTitre: clamp(28px, 5vw, 60px);
-  /* à ajuster */
   --texteDesktopTitreSecondaire: clamp(20px, 3vw, 36px);
-  /* à ajuster */
   --texteDesktopParagraphe: clamp(16px, 1.3vw, 18px);
-  /* à modifier */
-
   /* ESPACEMENTS */
   --marge-petite: 20px;
   --marge-moyenne: 32px;
@@ -47,29 +43,12 @@
   justify-content: center;
 }
 
-/* FONT FAMILY */
-/* Paragraphe:
- 
-.urbanist-<uniquifier> {
-  font-family: "Urbanist", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: <weight>;
-  font-style: normal;
-}
- */
-
-/* Titre/sous-titre:
-  font-family: "Syne", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: <weight>;
-  font-style: normal;
-} */
 body {
   box-sizing: border-box;
   margin: 0;
 }
 /* ************************************ */
-/** HEADER partagé par les trois pages **/
+/** HEADER partagé par les deux pages **/
 /* ************************************* */
 header {
   position: sticky;
@@ -235,7 +214,6 @@ footer.section-p2p {
     }
   }
 }
-
 
 @media (max-width: 600px) {
   nav.entete {

@@ -85,7 +85,6 @@ section.produits-vedette {
   max-width: 1500px;
   overflow-x: auto;
   margin: 0 auto;
-  /* TODO: A regler le carousel, le rendre plus au centre type shit */
   padding: 48px 0 24px;
   display: flex;
   gap: 16px;
@@ -134,7 +133,6 @@ section.produits-vedette {
   flex: 0 0 20em;
   gap: 16px;
   aspect-ratio: 4 / 3;
-  /* min-height: 450px; */
   background-color: var(--couleurPrincipal);
   padding: 16px;
   border-radius: 8px;
@@ -306,11 +304,6 @@ section.service-traiteur {
 .service-traiteur-info p {
   font-size: var(--texteDesktopTitreSecondaire);
 }
-
-/* .service-traiteur-info a {
-
-} */
-
 /* ***************************************************************** */
 /* ****************************** LIVRAISON ET ADRESSE ************* */
 /* ***************************************************************** */
@@ -368,7 +361,6 @@ section.livraison-adresse {
 span {
   font-family: Syne;
 }
-
 
 /* ******************************************************************** */
 /* ***************** MÉDIA QUERYS ************************************* */
@@ -483,7 +475,6 @@ span {
     box-sizing: border-box;
   }
 }
-
 
 /* MOBILE */
 @media (max-width: 576px) {

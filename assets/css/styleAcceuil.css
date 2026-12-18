@@ -13,7 +13,6 @@
     font-family: "Syne";
     color: var(--couleurPrincipal);
     background-color: var(--couleurSecondaire);
-    /*will do gradient*/
   }
 
   a {
@@ -51,7 +50,6 @@
     z-index: 1;
   }
 
-  /*images placeholder*/
   .steakhouse,
   .boucherie {
     display: grid;
@@ -60,12 +58,6 @@
     background-position: center;
     background-size: cover;
     place-items: center;
-
-    /*transition: 0.3s all ease-in-out;*/
-    &:hover {
-      /*  background-color: rgb(255, 255, 255);*/
-      /* filter: brightness(1.5);*/
-    }
   }
 
   .steakhouse {
@@ -80,7 +72,6 @@
     background-size: cover;
   }
 
-  /* Les liens pour boucherie.html et steakhouse.html doivent être ajustés avec z-index:3 */
   .acceuil {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
