@@ -48,6 +48,595 @@ section.hero-page {
 section.identite {
   background-color: var(--couleurPrincipal);
   color: var(--couleurSecondaire);
+  font-family: Urbanist;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 20px;
+}
+
+.identite-section {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+}
+
+.identite-section .identite-boite {
+  text-align: center;
+}
+
+/* ****************************************************************** */
+/* ****************************** PRODUITS EN VEDETTE ************** */
+/* ******************************************************************* */
+.produits-vedette h2 {
+  font-family: Syne;
+  font-size: var(--texteDesktopTitre);
+  color: var(--couleurPrincipal);
+  text-align: center;
+  padding: 25px;
+}
+
+section.produits-vedette {
+  background-color: var(--couleurSecondaire);
+  padding-bottom: 40px;
+}
+
+.carousel {
+  max-width: 1500px;
+  overflow-x: auto;
+  margin: 0 auto;
+  /* TODO: A regler le carousel, le rendre plus au centre type shit */
+  padding: 48px 0 var(--taille-24);
+  display: flex;
+  gap: var(--taille-16px);
+  scroll-behavior: smooth;
+  anchor-name: --carousel;
+  scroll-snap-type: x mandatory;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel::scroll-button(right),
+.carousel::scroll-button(left) {
+  content: "→";
+  border: none;
+  background-color: var(--couleurPrincipal);
+  color: var(--couleurSecondaire);
+  cursor: pointer;
+  position: fixed;
+  position-anchor: --carousel;
+  position-area: right center;
+  translate: -50%;
+
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.carousel::scroll-button(left) {
+  content: "←";
+  position-area: left center;
+  translate: 50%;
+}
+
+.carousel::scroll-button(right):disabled,
+.carousel::scroll-button(left):disabled {
+  opacity: 0.5;
+  cursor: auto;
+}
+
+.carousel-carte {
+  font-family: Syne;
+  color: var(--couleurSecondaire);
+  scroll-snap-align: left;
+  flex: 0 0 20em;
+  gap: var(--taille-16);
+  aspect-ratio: 4 / 3;
+  /* min-height: 450px; */
+  background-color: var(--couleurPrincipal);
+  padding: var(--taille-16);
+  border-radius: 8px;
+  text-align: left;
+
+  display: flex;
+  flex-direction: column;
+
+  align-content: center;
+  transform: translate(0, 0);
+  transition: 0.3s ease-in-out;
+}
+
+.carousel-carte:hover {
+  transform: translateY(-16px);
+  transition: 0.3s ease-in-out;
+}
+
+.carousel-carte .carte-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* STYLE DES CARTES */
+.carousel-carte .material-symbols-outlined {
+  transform: scale(1);
+  transition: 0.3s ease-in-out;
+  align-self: flex-start;
+  background-color: var(--couleurSecondaire);
+  color: var(--couleurPrincipal);
+  padding: 4px 4px;
+  border-radius: 10px;
+}
+
+.carousel-carte .material-symbols-outlined:hover {
+  transform: scale(1.5);
+  transition: 0.3s ease-in-out;
+  cursor: pointer;
+  color: var(--couleurSecondaire);
+  background-color: var(--couleurPrincipal);
+}
+
+.carousel-carte .carte-prix {
+  align-self: flex-end;
+  font-size: 36px;
+}
+
+.carousel-carte .carte-categorie {
+  background-color: var(--couleurSecondaire);
+  color: var(--couleurPrincipal);
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+/* ***************************************************************** */
+/* ****************************** PLATS POUR EMPORTER ************** */
+/* ***************************************************************** */
+section.plats-emporter {
+  background-color: var(--couleurSecondaire);
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+section.plats-emporter h2 {
+  text-align: center;
+}
+
+.plats-emporter h2 {
+  font-family: Syne;
+  font-size: var(--texteDesktopTitre);
+  color: var(--couleurPrincipal);
+  align-self: center;
+}
+
+.plats-emporter .plats-emporter-grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(1, 1fr);
+  justify-items: center;
+}
+
+.plats-emporter .plats-emporter-grille img {
+  display: block;
+  aspect-ratio: 2/2;
+}
+
+.plats-emporter-carres {
+  position: relative;
+}
+
+.plats-emporter-carres .plats-emporter-texte {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: 0.3s ease;
+  font-family: Syne;
+  font-size: var(--texteDesktopTitreSecondaire);
+}
+
+.plats-emporter-carres:hover .plats-emporter-texte {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.432);
+  color: var(--couleurSecondaire);
+  cursor: pointer;
+}
+
+/* ***************************************************************** */
+/* ****************************** SERVICE DE TRAITEUR ************** */
+/* ***************************************************************** */
+section.service-traiteur {
+  background-color: var(--couleurPrincipal);
+  padding: var(--taille-100);
+}
+
+.service-traiteur figure {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--taille-100);
+}
+
+.service-traiteur-img {
+  display: grid;
+  width: 400px;
+}
+
+.service-traiteur-img img {
+  grid-area: 1/1;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.service-traiteur-img img:nth-child(1) {
+  opacity: rgba(0, 0, 0, 0.336);
+}
+
+.service-traiteur-img img:nth-child(2) {
+  transform: translate(5%, 5%);
+}
+
+.service-traiteur .service-traiteur-info {
+  max-width: 900px;
+  color: var(--couleurSecondaire);
+  font-family: Urbanist;
+  justify-content: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 50px;
+}
+
+.service-traiteur-info h3 {
+  font-size: var(--texteDesktopTitre);
+}
+
+.service-traiteur-info p {
+  font-size: var(--texteDesktopTitreSecondaire);
+}
+
+/* .service-traiteur-info a {
+
+} */
+
+/* ***************************************************************** */
+/* ****************************** LIVRAISON ET ADRESSE ************* */
+/* ***************************************************************** */
+
+section.livraison-adresse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+  background-color: var(--couleurSecondaire);
+  gap: 300px;
+  color: var(--couleurPrincipal);
+}
+
+.livraison-adresse h2 {
+  font-size: var(--texteDesktopTitreSecondaire);
+  font-family: Syne;
+}
+
+.livraison-adresse dl {
+  font-size: var(--texteDesktopTitreSecondaire);
+  font-family: Syne;
+  color: var(--couleurTexteNoir);
+}
+
+.livraison-adresse .horaire {
+  display: grid;
+}
+
+.livraison-adresse .horaire div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.livraison-adresse .horaire-liste {
+  column-gap: 20px;
+}
+
+.livraison-adresse .adresse {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.livraison-adresse .adresse h3 {
+  font-size: var(--texteDesktopTitreSecondaire);
+}
+
+.livraison-adresse .adresse span {
+  font-size: var(--texteDesktopParagraphe);
+}
+
+.livraison-adresse .adresse h3,
+span {
+  font-family: Syne;
+}
+
+
+/* ******************************************************************** */
+/* ***************** MÉDIA QUERYS ************************************* */
+/* ******************************************************************** */
+/* ********** */
+/* TABLETTES */
+/* ********** */
+@media (max-width: 992px) {
+  .cont_res .res {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Hero Page Boucherie */
+  .hero-page .hero-page-img {
+    height: 75vh;
+    min-height: 420px;
+  }
+
+  /* Identité */
+  .identite-section {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(20px, 4vw, 30px);
+    padding: 20px;
+    text-align: center;
+  }
+
+  /* Produits en vedette */
+  .carousel {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 32px 20px 20px;
+    scroll-padding-inline: 20px;
+  }
+
+  /* Plats pour Emporter */
+  .plats-emporter {
+    padding: clamp(20px, 4vw, 40px);
+  }
+
+  .plats-emporter .plats-emporter-grille {
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(8px, 2vw, var(--taille-16));
+  }
+
+  .plats-emporter .plats-emporter-grille img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  /* Service Traiteur */
+  section.service-traiteur {
+    padding: clamp(32px, 7vw, 70px) clamp(20px, 6vw, 60px)
+  }
+
+  .service-traiteur figure {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(30px, 6vw, 60px);
+  }
+
+  .service-traiteur-img {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .service-traiteur .service-traiteur-info {
+    align-items: center;
+    text-align: center;
+    gap: var(--taille-24);
+  }
+
+  /* Livraison et adresse */
+  section.livraison-adresse {
+    flex-direction: column;
+    gap: clamp(30px, 6vw, 60px);
+    padding: clamp(32px, 5vw, 50px);
+  }
+
+  .livraison-adresse .adresse {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+
+  .adresse iframe {
+    width: 100%;
+  }
+
+  /* Pied de page */
+  footer.section-p2p {
+    flex-direction: column;
+  }
+
+  .section-p2p .p2p-infolettre {
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  footer.section-p2p .p2p-infolettre form {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    margin: var(--taille-24) 0;
+    box-sizing: border-box;
+  }
+
+  footer.section-p2p .p2p-infolettre form input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+
+/* MOBILE */
+@media (max-width: 576px) {
+
+  /* Produits en vedette */
+  .carousel-carte {
+    flex-grow: 0;
+    flex-shrink: 0;
+    width: 80%;
+    max-width: 320px;
+  }
+
+  .carousel::scroll-button(left),
+  .carousel::scroll-button(right) {
+    display: none;
+  }
+
+  /* Pied de Page */
+  footer.section-p2p .p2p-infolettre form {
+    padding: var(--taille-16);
+  }
+
+  footer.section-p2p .p2p-infolettre label,
+  button {
+    margin: 8px 0;
+  }
+
+}
+
+/* ANIMATION par keyframes */
+@keyframes texteMonte {
+  from {
+    opacity: 0;
+    translate: 0 60px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.identite-titre,
+.identite-section>div,
+.service-traiteur-img,
+.service-traiteur-info,
+.livraison-adresse {
+  animation: texteMonte linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 60%;
+}
+
+.identite-section>div:nth-child(2) {
+  animation-range: entry 10% entry 70%;
+}
+
+.identite-section>div:nth-child(3) {
+  animation-range: entry 20% entry 80%;
+}
+
+/* ======================= */
+
+@keyframes glissementVersLaGauche {
+  from {
+    opacity: 0;
+    translate: var(--taille-100) 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.plats-emporter h2,
+.plats-emporter-grille {
+  animation: glissementVersLaGauche linear;
+  animation-timeline: view();
+  animation-range: entry 0% entry 45%;
+}
+
+/* ======================== */
+/*TRANSITION*/
+.transition,
+.transition_div {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--couleurPrincipal);
+  z-index: 10;
+  transition: 1s;
+  will-change: transform;
+}
+
+.transition_div.animate_in {
+  transform: translateX(100%);
+}
+
+.transition_div.animate_out {
+  transform: translateX(200%);
+}
+/* *******************************************************************
+********************************* MAIN *******************************
+******************************************************************* */
+* {
+  margin: 0;
+  padding: 0;
+}
+/* ****************************** HERO PAGE Boucherie ************************ */
+section.hero-page {
+  position: relative;
+  width: 100%;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+.hero-page .hero-page-img {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+.hero-page-contenu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  padding: 20px;
+  text-align: center;
+  color: var(--couleurSecondaire);
+}
+
+.hero-page-titre {
+  font-family: Syne;
+  font-size: var(--texteDesktopTitre);
+}
+
+.hero-page-texte {
+  max-width: 800px;
+  font-family: Syne;
+  font-size: var(--texteDesktopTitreSecondaire);
+}
+/* ****************************** IDENTITÉ ************************* */
+section.identite {
+  background-color: var(--couleurPrincipal);
+  color: var(--couleurSecondaire);
   font-family: "Urbanist";
   display: flex;
   flex-direction: column;
