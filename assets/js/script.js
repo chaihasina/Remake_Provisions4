@@ -1,4 +1,4 @@
-
+//Header
 
 const siteHeader = document.querySelector("header");
 
@@ -11,7 +11,7 @@ if (siteHeader) {
     updateStickyHeader();
 }
 
-
+//Transition
 const transitionDiv = document.querySelector(".transition_div");
 if (transitionDiv) {
     window.requestAnimationFrame(() => {
@@ -33,7 +33,7 @@ if (transitionDiv) {
         });
     });
 }
-
+// Caroussel Steakhouse
 const carousselGroupe = document.querySelector(".caroussel-groupe");
 if (carousselGroupe) {
     const copie = carousselGroupe.cloneNode(true);
